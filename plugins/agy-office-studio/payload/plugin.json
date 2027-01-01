@@ -2,13 +2,13 @@
   "name": "agy-office-studio",
   "displayName": "AGY Office Studio (Rust ARM64)",
   "version": "1.0.0",
-  "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+  "description": "12 native ARM64 Rust Bionic MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize and audit the entire Office suite on Android: Word (.docx), Excel (.xlsx with real formulas), PowerPoint (.pptx respecting university/corporate templates) and native PDF 1.4. Includes 6 ready-made profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher and Corporate) for students, teachers and professionals.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Crea un trabajo académico completo en Word (.docx) con formato APA 7 (hoja Carta, márgenes 2,54 cm, Times New Roman 12 pt, tabla Formato 7, figura con Nota. y referencias con sangría francesa) y audítalo con docx_audit",
-    "Genera una planilla de Excel (.xlsx) con fórmulas reales (=SUM, =AVERAGE, =IF) para registro de notas docentes o presupuesto mensual con fila de totales y encabezados inmovilizados",
-    "Edita mi presentación universitaria (.pptx) respetando intacta la plantilla y el escudo institucional, actualizando textos e insertando una tabla APA blanca limpia",
-    "Audita este documento Word (.docx) contra normas APA 7 para verificar hoja Carta, márgenes, fuentes, interlineado y tablas, y corrige automáticamente cualquier desvío con docx_normalize"
+    "Create a complete academic paper in Word (.docx) in APA 7 format (Letter page, 2.54 cm margins, Times New Roman 12 pt, Format 7 table, figure with Note. and hanging-indent references) and audit it with docx_audit",
+    "Generate an Excel spreadsheet (.xlsx) with real formulas (=SUM, =AVERAGE, =IF) for a teacher gradebook or monthly budget with a totals row and frozen headers",
+    "Edit my university presentation (.pptx) while keeping the template and institutional crest intact, updating text and inserting a clean white APA table",
+    "Audit this Word document (.docx) against APA 7 rules to verify page size, margins, fonts, line spacing and tables, and automatically fix any deviation with docx_normalize"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

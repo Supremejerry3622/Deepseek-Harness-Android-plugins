@@ -2,12 +2,12 @@
   "name": "unity-android",
   "displayName": "Unity Studio Android",
   "version": "1.0.0",
-  "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish.",
+  "description": "13 native ARM64 Rust MCP tools + the official Unity CLI v1.0.0 ported to build, audit, compile ($0 Cloud CI on Unity 6.3 LTS Personal) and live-debug Unity 2D/3D games at 120-144 FPS on Android: unbroken YAML scenes and .meta GUIDs, anti-stripping shaders, offline .unitypackage, auto APK install and Live Debugger with rish.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Crea un proyecto Unity 6.3 LTS 3D o 2D optimizado para Android ARM64 (120-144 FPS) con controles tactiles, shader NeonLit y escena jugable",
-    "Audita las escenas .unity, prefabs, scripts C# y GUIDs .meta de mi proyecto y compila el APK gratis con GitHub Actions GameCI",
-    "Instala mi APK de Unity en el telefono con rish, captura excepciones C# en logcat -s Unity y mide los FPS reales y RAM"
+    "Create a Unity 6.3 LTS 3D or 2D project optimized for Android ARM64 (120-144 FPS) with touch controls, NeonLit shader and a playable scene",
+    "Audit the .unity scenes, prefabs, C# scripts and .meta GUIDs of my project and compile the APK for free with GitHub Actions GameCI",
+    "Install my Unity APK on the phone with rish, capture C# exceptions in logcat -s Unity and measure real FPS and RAM"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

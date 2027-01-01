@@ -2,12 +2,12 @@
   "name": "artex-recon",
   "displayName": "ARTEX API & Surface Recon",
   "version": "1.0.0",
-  "description": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph.",
+  "description": "6 native ARM64 Rust MCP tools + non-destructive skills ported from ARTEX Global (api-recon & scopesentry): recursive harvesting of JS/webpack/Vite bundles, SPA route map and RBAC permission reconstruction, source-code route scanning, Shadow API detection (OpenAPI diff) and DNS/HTTP enrichment into the Asset Graph.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Escanea las rutas API y middlewares de autenticación de mi proyecto actual y sincronízalos con el Asset Graph de ARTEX",
-    "Ejecuta una cosecha estática de bundles JS y rutas SPA sobre http://127.0.0.1:3000 y reconstruye su mapa de permisos RBAC",
-    "Compara mi archivo openapi.json contra los endpoints reales descubiertos para detectar shadow APIs sin documentar"
+    "Scan the API routes and auth middlewares of my current project and sync them to the ARTEX Asset Graph",
+    "Run a static harvest of JS bundles and SPA routes on http://127.0.0.1:3000 and rebuild its RBAC permission map",
+    "Compare my openapi.json file against the real discovered endpoints to detect undocumented shadow APIs"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

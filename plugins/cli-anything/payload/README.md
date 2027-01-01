@@ -1,40 +1,40 @@
-# CLI-Anything Studio & Hub (`v1.0.0`) — Motor Agent-Native CLI & CLI-Hub en Rust ARM64
+# CLI-Anything Studio & Hub (`v1.0.0`) — Agent-Native CLI Engine & CLI-Hub in Rust ARM64
 
-Plugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta la arquitectura completa de [`HKUDS/CLI-Anything`](https://github.com/HKUDS/CLI-Anything) (`MIT`) y **`cli-anything-hub v0.4.1`** a un servidor MCP ultrarrápido en **Rust puro (`614 KB`, `<10 MB` RAM, `0` crates externas)**.
+Native **ARM64 (`aarch64` + `LSE`)** plugin for **Antigravity for Android** that ports the full architecture of [`HKUDS/CLI-Anything`](https://github.com/HKUDS/CLI-Anything) (`MIT`) and **`cli-anything-hub v0.4.1`** into an ultra-fast MCP server in **pure Rust (`614 KB`, `<10 MB` RAM, `0` external crates)**.
 
-Convierte cualquier repositorio, librería o aplicación en una **interfaz de línea de comandos determinista para agentes de IA** (con estado persistente, bloqueo `fcntl`, `undo/redo`, `--dry-run`, modo `ReplSkin` interactivo y salida `--json`) y te conecta al catálogo en vivo de **+103 CLIs agent-native y 5 Matrices de Capacidades**.
-
----
-
-## Ventajas Exclusivas en Antigravity Android ARM64
-
-1. **Instalación Streaming en `<3s` (Sin Clonar `100+ MB`):**
-   - En lugar de clonar todo el monorepo de `HKUDS/CLI-Anything` con `pip install git+https://...`, `cli_anything_hub_install` extrae en streaming únicamente el subdirectorio `<app>/agent-harness` y su `SKILL.md`, ejecuta **`agy-fix-paths`** para corregir los *shebangs* Bionic en `$PREFIX/bin` y sincroniza el `SKILL.md` automáticamente en `~/.gemini/config/skills/`.
-2. **Semáforo Inteligente de Compatibilidad Android (`android_tier`):**
-   - Clasifica automáticamente las +103 herramientas de CLI-Hub en `native_ready` (100% nativas en Android ARM64), `remote_api` (clientes REST/API para `n8n`, `dify`, `ollama`, `comfyui`, `jumpserver`) y `desktop_gui` (manipulación de proyectos en Python con aviso claro cuando el renderizado final requiere app de escritorio), detectando sinergias con tus plugins nativos en Rust (`agy-video-studio`, `game-studio`, `unity-android`, `github`).
-3. **Generador PEP 420 + Validador Oficial `52/52` en `<15 ms`:**
-   - Escanea cualquier código fuente local o repo de GitHub (`cli_anything_analyze_target`), genera el paquete completo `cli_anything.<software>` (`cli_anything_scaffold`) compatible con almacenamiento Android `/sdcard` (`noexec`-safe) y audita las **52 reglas oficiales de `HARNESS.md`** en Rust puro (`cli_anything_validate`).
+It turns any repository, library or application into a **deterministic command-line interface for AI agents** (with persistent state, `fcntl` locking, `undo/redo`, `--dry-run`, interactive `ReplSkin` mode and `--json` output) and connects you to the live catalog of **100+ agent-native CLIs and 5 Capability Matrices**.
 
 ---
 
-## Las 10 Herramientas MCP Nativas en Rust
+## Exclusive Advantages on Antigravity Android ARM64
 
-| Herramienta | Categoría | Función Nativa ARM64 |
+1. **Streaming install in `<3s` (without cloning `100+ MB`):**
+   - Instead of cloning the whole `HKUDS/CLI-Anything` monorepo with `pip install git+https://...`, `cli_anything_hub_install` streams only the `<app>/agent-harness` subdirectory and its `SKILL.md`, runs **`agy-fix-paths`** to fix Bionic *shebangs* in `$PREFIX/bin` and syncs the `SKILL.md` automatically into `~/.gemini/config/skills/`.
+2. **Smart Android Compatibility Traffic Light (`android_tier`):**
+   - Automatically classifies the 100+ CLI-Hub tools into `native_ready` (100% native on Android ARM64), `remote_api` (REST/API clients for `n8n`, `dify`, `ollama`, `comfyui`, `jumpserver`) and `desktop_gui` (Python project manipulation with a clear warning when final rendering requires a desktop app), detecting synergies with your native Rust plugins (`agy-video-studio`, `game-studio`, `unity-android`, `github`).
+3. **PEP 420 Generator + Official `52/52` Validator in `<15 ms`:**
+   - Scans any local source code or GitHub repo (`cli_anything_analyze_target`), generates the complete `cli_anything.<software>` package (`cli_anything_scaffold`) compatible with Android `/sdcard` storage (`noexec`-safe) and audits the **52 official `HARNESS.md` rules** in pure Rust (`cli_anything_validate`).
+
+---
+
+## The 10 Native Rust MCP Tools
+
+| Tool | Category | Native ARM64 Function |
 | :--- | :--- | :--- |
-| `cli_anything_status` | Diagnóstico | Estado del motor Rust, Python 3, `click`/`pytest`, `cli-hub`, cachés locales, CLIs instalados y Skills sincronizados. |
-| `cli_anything_setup` | Bootstrap 1-Click | Instala `click`, `requests`, `pytest`, `prompt_toolkit` y el `cli-anything-hub v0.4.1` embebido + `agy-fix-paths` y precarga el registro. |
-| `cli_anything_hub_search` | Catálogo `103+` | Búsqueda instantánea en Rust sobre los 79 harnesses HKUDS + 24 CLIs públicos con filtro `android_tier`. |
-| `cli_anything_hub_install` | Gestor de Paquetes | Instala, actualiza o elimina CLIs en `<3s` vía tarball streaming + `agy-fix-paths` + auto-sync de `SKILL.md`. |
-| `cli_anything_matrix` | Workflow Matrices | Explora las 5 Matrices (`video-creation`, `image-design`, `knowledge-research`, etc.), busca capacidades (`can`), corre `preflight` y sincroniza su `SKILL.md`. |
-| `cli_anything_analyze_target` | `HARNESS` Fase 0–1 | Clona o escanea un repositorio detectando lenguajes, frameworks CLI/API/GUI, formatos de estado y patrones `undo`. |
-| `cli_anything_scaffold` | `HARNESS` Fase 2–3 | Genera un paquete PEP 420 `cli_anything.<software>` completo (`Click` + `ReplSkin` + `Session` `fcntl` + tests), instala `-e` y ejecuta `agy-fix-paths`. |
-| `cli_anything_validate` | `HARNESS` Fase 4–6 | Audita las **52 comprobaciones oficiales** en 8 categorías en `<15ms`, ejecuta `pytest -v` opcional y actualiza `TEST.md`. |
-| `cli_anything_skill_sync` | `HARNESS` Fase 6.5–7 | Extrae metadatos AST con `skill_generator.py`, genera `SKILL.md` y gestiona skills sincronizados en Antigravity. |
-| `cli_anything_exec` | Ejecutor JSON | Ejecuta cualquier `cli-anything-<app>` instalado inyectando `--json` y variables Bionic de forma determinista. |
+| `cli_anything_status` | Diagnostics | Rust engine status, Python 3, `click`/`pytest`, `cli-hub`, local caches, installed CLIs and synced skills. |
+| `cli_anything_setup` | 1-Click Bootstrap | Installs `click`, `requests`, `pytest`, `prompt_toolkit` and the embedded `cli-anything-hub v0.4.1` + `agy-fix-paths`, and preloads the registry. |
+| `cli_anything_hub_search` | `103+` Catalog | Instant Rust search over the 79 HKUDS harnesses + 24 public CLIs with `android_tier` filtering. |
+| `cli_anything_hub_install` | Package Manager | Installs, updates or removes CLIs in `<3s` via streaming tarball + `agy-fix-paths` + `SKILL.md` auto-sync. |
+| `cli_anything_matrix` | Workflow Matrices | Explores the 5 Matrices (`video-creation`, `image-design`, `knowledge-research`, etc.), searches capabilities (`can`), runs `preflight` and syncs its `SKILL.md`. |
+| `cli_anything_analyze_target` | `HARNESS` Phase 0–1 | Clones or scans a repository detecting languages, CLI/API/GUI frameworks, state formats and `undo` patterns. |
+| `cli_anything_scaffold` | `HARNESS` Phase 2–3 | Generates a complete PEP 420 `cli_anything.<software>` package (`Click` + `ReplSkin` + `fcntl` `Session` + tests), installs it with `-e` and runs `agy-fix-paths`. |
+| `cli_anything_validate` | `HARNESS` Phase 4–6 | Audits the **52 official checks** across 8 categories in `<15ms`, optionally runs `pytest -v` and updates `TEST.md`. |
+| `cli_anything_skill_sync` | `HARNESS` Phase 6.5–7 | Extracts AST metadata with `skill_generator.py`, generates `SKILL.md` and manages skills synced into Antigravity. |
+| `cli_anything_exec` | JSON Executor | Runs any installed `cli-anything-<app>` deterministically, injecting `--json` and Bionic variables. |
 
 ---
 
-## CLI en Terminal (`$PREFIX/bin/cli-anything` & `$PREFIX/bin/cli-hub`)
+## Terminal CLI (`$PREFIX/bin/cli-anything` & `$PREFIX/bin/cli-hub`)
 
 ```bash
 cli-anything status

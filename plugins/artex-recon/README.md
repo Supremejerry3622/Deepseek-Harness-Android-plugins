@@ -1,27 +1,27 @@
-# ARTEX API & Surface Recon (`v1.0.0`) — Reconocimiento No Destructivo de APIs y Superficie Web en Rust ARM64
+# ARTEX API & Surface Recon (`v1.0.0`) — Non-Destructive API and Web Surface Recon in Rust ARM64
 
-Plugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta los módulos `skills/api-recon`, `skills/scopesentry` y `enrich/` de [`jiwoochris/artex-global`](https://github.com/jiwoochris/artex-global) (`AGPL-3.0`), sincronizando automáticamente cada ruta y servicio descubierto con la base SQLite compartida de ARTEX (`~/.gemini/artex/artex.db`).
+Native **ARM64 (`aarch64` + `LSE`)** plugin for **Antigravity for Android** that ports the `skills/api-recon`, `skills/scopesentry` and `enrich/` modules of [`jiwoochris/artex-global`](https://github.com/jiwoochris/artex-global) (`AGPL-3.0`), automatically syncing every discovered route and service with ARTEX's shared SQLite database (`~/.gemini/artex/artex.db`).
 
 > [!TIP]
-> **Cero Saturación de Contexto en Bundles Minificados:**
-> En lugar de leer archivos `index-*.js` de varios megabytes dentro del prompt, `artex_harvest_static` y `artex_route_perm_map` expanden recursivamente los manifiestos de chunks **Webpack (`__webpack_require__.u`)** y **Vite (`__vite__mapDeps`)** fuera de contexto, devolviendo listas limpias de endpoints, rutas SPA y árboles de permisos RBAC.
+> **Zero Context Bloat on Minified Bundles:**
+> Instead of reading multi-megabyte `index-*.js` files into the prompt, `artex_harvest_static` and `artex_route_perm_map` recursively expand **Webpack (`__webpack_require__.u`)** and **Vite (`__vite__mapDeps`)** chunk manifests out of context, returning clean lists of endpoints, SPA routes and RBAC permission trees.
 
 ---
 
-## Las 6 Herramientas MCP Nativas en Rust
+## The 6 Native Rust MCP Tools
 
-| Herramienta | Categoría | Función Nativa ARM64 |
+| Tool | Category | Native ARM64 Function |
 | :--- | :--- | :--- |
-| `artex_recon_status` | Diagnóstico | Verifica Python 3, Node.js, Chromium ARM64 Headless (`runtime/bin/chrome`) y conexión con `artex.db`. |
-| `artex_harvest_static` | SPA / Bundles JS | Cosecha recursiva de chunks JS estáticos (URL autorizada o carpeta local `dist/`/`out/`) y sincronización al Asset Graph. |
-| `artex_route_perm_map` | Rutas & RBAC | Reconstruye `route_map.json` y árboles de códigos de permisos (`role_permissions_stub.json`) desde módulos frontend. |
-| `artex_source_api_scan` | Código Fuente | Escáner nativo en Rust para **Next.js App Router, Express, Fastify, FastAPI, Flask, Go y Spring**, detectando endpoints sin referencias de autenticación. |
-| `artex_enrich_target` | Postura HTTP/TLS | Sondeo pasivo de 1 petición sobre objetivos en alcance: `<title>`, stack tecnológico, `CORS` y cabeceras ausentes (`CSP`, `HSTS`, `X-Frame-Options`). |
-| `artex_openapi_diff` | Shadow APIs | Compara tu `openapi.json` / `swagger.json` contra los endpoints reales del Asset Graph para descubrir rutas fantasma sin documentar. |
+| `artex_recon_status` | Diagnostics | Verifies Python 3, Node.js, ARM64 Headless Chromium (`runtime/bin/chrome`) and the connection to `artex.db`. |
+| `artex_harvest_static` | SPA / JS Bundles | Recursive harvesting of static JS chunks (authorized URL or local `dist/`/`out/` folder) and sync to the Asset Graph. |
+| `artex_route_perm_map` | Routes & RBAC | Rebuilds `route_map.json` and permission code trees (`role_permissions_stub.json`) from frontend modules. |
+| `artex_source_api_scan` | Source Code | Native Rust scanner for **Next.js App Router, Express, Fastify, FastAPI, Flask, Go and Spring**, detecting endpoints with no authentication references. |
+| `artex_enrich_target` | HTTP/TLS Posture | Passive 1-request probe of in-scope targets: `<title>`, technology stack, `CORS` and missing headers (`CSP`, `HSTS`, `X-Frame-Options`). |
+| `artex_openapi_diff` | Shadow APIs | Compares your `openapi.json` / `swagger.json` against the real endpoints in the Asset Graph to discover undocumented ghost routes. |
 
 ---
 
-## Skills Incluidos
+## Included Skills
 
-- **`artex-api-recon`:** Flujo estructurado de descubrimiento de superficie API estática y dinámica compatible con `chrome-devtools-plugin` en Android.
-- **`artex-surface-sync`:** Inventario y sincronización jerárquica de dominios, servicios y endpoints hacia el Grafo Dual de ARTEX.
+- **`artex-api-recon`:** structured static and dynamic API surface discovery flow compatible with `chrome-devtools-plugin` on Android.
+- **`artex-surface-sync`:** inventory and hierarchical sync of domains, services and endpoints into ARTEX's Dual Graph.

@@ -8,8 +8,8 @@
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Analiza este binario, APK o paquete Electron y explícame cómo funciona con evidencia",
-    "Convierte este archivo .dol / firmware ESP32 / UF2 a ELF en Rust y decompila sus funciones clave",
-    "Genera un entorno RL desde mi captura .har y levanta el servidor mock determinista en Rust"
+    "Analyze this binary, APK or Electron bundle and explain to me how it works with evidence",
+    "Convert this .dol file / ESP32 firmware / UF2 to ELF in Rust and decompile its key functions",
+    "Generate an RL environment from my .har capture and start the deterministic Rust mock server"
   ]
 }

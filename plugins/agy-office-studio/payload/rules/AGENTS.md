@@ -1,16 +1,16 @@
-# AGY Office Studio — Reglas de Calidad Documental
+# AGY Office Studio — Document Quality Rules
 
-Al crear, editar o auditar documentos de Office (`.docx`, `.xlsx`, `.pptx`, `.pdf`) con `agy-office-studio`, aplica siempre estas reglas:
+When creating, editing or auditing Office documents (`.docx`, `.xlsx`, `.pptx`, `.pdf`) with `agy-office-studio`, always apply these rules:
 
-1. **Usa las herramientas MCP nativas en Rust (`docx_create`, `docx_audit`, `docx_normalize`, `xlsx_create`, `pptx_create`, `pptx_edit_template`, `pdf_export`)** en lugar de improvisar scripts de Python pesados en Android.
-2. **Estética humana y profesional (cero aspecto artificial de IA):**
-   - En documentos académicos (`apa7`, `apa7_a4`, `ieee`, `vancouver`), usa siempre tablas blancas **APA Formato 7** (solo líneas horizontales negras superior, bajo encabezado e inferior, sin bordes verticales ni encabezados azul marino oscuros).
-   - Redacta títulos y notas (`Nota.`) de forma concisa y natural, sin lenguaje de registro de cambios (*"incluye...", "actualizado con...", "separado de..."*) ni abuso de paréntesis o tecnicismos innecesarios.
-   - Si el usuario entrega una **plantilla institucional `.pptx`** (universidad o empresa), usa **`pptx_edit_template`** para conservar intactos los encabezados, escudos, colores y diapositivas no modificadas; jamás tapes escudos ni agregues diapositivas no solicitadas.
-3. **Integridad de paginación obligatoria en Word:**
-   - Toda `Figura N` y `Tabla N` debe llevar `keepNext` en título, subtítulo en cursiva (sin negrita) e imagen/tabla para que jamás se partan en hojas distintas.
-   - Toda tabla debe llevar `tblHeader` (encabezado repetible) y `cantSplit` en cada fila.
-4. **Fórmulas reales en Excel:**
-   - Jamás escribas resultados calculados estáticos cuando corresponda una fórmula (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=B2*C2`).
-5. **Auditoría obligatoria antes de entregar:**
-   - Ejecuta siempre `docx_audit` (o `pptx_read_audit`) sobre el archivo final antes de reportar la entrega al usuario y corrige cualquier hallazgo de hoja (Carta/A4), márgenes, fuentes mezcladas o numeración.
+1. **Use the native Rust MCP tools (`docx_create`, `docx_audit`, `docx_normalize`, `xlsx_create`, `pptx_create`, `pptx_edit_template`, `pdf_export`)** instead of improvising heavy Python scripts on Android.
+2. **Human, professional aesthetics (zero artificial AI look):**
+   - In academic documents (`apa7`, `apa7_a4`, `ieee`, `vancouver`), always use white **APA Format 7** tables (only black horizontal lines at the top, below the header and at the bottom, no vertical borders and no dark navy headers).
+   - Write titles and notes (`Note.`) concisely and naturally, without changelog-style language (*"includes...", "updated with...", "separated from..."*) and without overusing parentheses or unnecessary jargon.
+   - If the user supplies an **institutional `.pptx` template** (university or company), use **`pptx_edit_template`** to keep headers, crests, colors and unmodified slides intact; never cover crests or add unrequested slides.
+3. **Mandatory pagination integrity in Word:**
+   - Every `Figure N` and `Table N` must carry `keepNext` on the caption, italic (non-bold) subtitle and image/table so they are never split across pages.
+   - Every table must carry `tblHeader` (repeatable header) and `cantSplit` on each row.
+4. **Real formulas in Excel:**
+   - Never write static calculated results when a formula belongs there (`=SUM(...)`, `=AVERAGE(...)`, `=IF(...)`, `=B2*C2`).
+5. **Mandatory audit before delivery:**
+   - Always run `docx_audit` (or `pptx_read_audit`) on the final file before reporting delivery to the user, and fix any finding about page size (Letter/A4), margins, mixed fonts or numbering.

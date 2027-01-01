@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+  "description": "12 native ARM64 Rust Bionic MCP tools (zero Python, zero LibreOffice) to create, read, edit, normalize and audit the entire Office suite on Android: Word (.docx), Excel (.xlsx with real formulas), PowerPoint (.pptx respecting university/corporate templates) and native PDF 1.4. Includes 6 ready-made profiles (APA 7 Letter/A4, IEEE, Vancouver, Teacher and Corporate) for students, teachers and professionals.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

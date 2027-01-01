@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "16 herramientas MCP nativas en Rust ARM64 + GDExtension (C/C++/Rust) + Exportador Local de APK sin nube para Godot 4.7 Vulkan (120-144 FPS): shaders .gdshader y MultiMesh GPU Instancing (5,000+ unidades), Sprite Atlas multinucleo (PNG/WebP/TGA/DDS), optimizador 3D GLB + LODs, audio WAV 0-ms y Live Debugger 144 Hz con rish.",
+  "description": "16 native ARM64 Rust MCP tools + GDExtension (C/C++/Rust) + cloud-free local APK exporter for Godot 4.7 Vulkan (120-144 FPS): .gdshader shaders and MultiMesh GPU Instancing (5,000+ units), multi-core Sprite Atlas (PNG/WebP/TGA/DDS), GLB 3D optimizer + LODs, 0-ms WAV audio and 144 Hz Live Debugger with rish.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

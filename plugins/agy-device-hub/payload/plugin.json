@@ -2,12 +2,12 @@
   "name": "agy-device-hub",
   "displayName": "AGY Device Hub (Rescue Bridge)",
   "version": "1.0.0",
-  "description": "Centro portatil nativo en Rust ARM64 para diagnosticar y reparar PCs (Windows, macOS, Ubuntu por LAN, Tailscale o cable USB Tethering) y otros telefonos Android (por Depuracion Inalambrica Wi-Fi/Hotspot o cable USB OTG via puente UsbManager de Antigravity).",
+  "description": "Native ARM64 Rust portable hub for diagnosing and repairing PCs (Windows, macOS, Ubuntu over LAN, Tailscale or USB tethering) and other Android phones (via Wi-Fi/Hotspot wireless debugging or a USB OTG cable through the Antigravity UsbManager bridge).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Escanea la red, el cable USB Tethering y puertos USB OTG para descubrir dispositivos conectables",
-    "Genera el comando de 1 linea para vincular mi PC Windows, macOS o Ubuntu y ejecuta un diagnostico completo",
-    "Conecta otro telefono Android por cable USB OTG o Depuracion Inalambrica y revisa bateria, crashes y almacenamiento"
+    "Scan the network, USB Tethering cable and USB OTG ports to discover connectable devices",
+    "Generate the 1-line command to pair my Windows, macOS or Ubuntu PC and run a full diagnostic",
+    "Connect another Android phone via USB OTG cable or Wireless Debugging and check battery, crashes and storage"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

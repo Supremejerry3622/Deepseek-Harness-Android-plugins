@@ -2,12 +2,12 @@
   "name": "artex-audit",
   "displayName": "ARTEX Audit Core & Dual-Graph",
   "version": "1.0.0",
-  "description": "12 herramientas MCP nativas en Rust ARM64 + SQLite WAL porteando el motor de auditoría autorizada de ARTEX Global: Grafo Dual (Asset Graph + Exploration Graph), todolist multi-ronda, trazas compartidas entre subagentes, Hook PreToolUse (artex-guard) y Mini-Dashboard Web local (127.0.0.1:8787) con exportación Markdown/CSV.",
+  "description": "12 native ARM64 Rust MCP tools + SQLite WAL porting the authorized audit engine of ARTEX Global: Dual Graph (Asset Graph + Exploration Graph), multi-round todolist, traces shared between subagents, PreToolUse hook (artex-guard) and a local Mini-Dashboard Web UI (127.0.0.1:8787) with Markdown/CSV export.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Inicia una auditoría de seguridad sobre mi servidor local o proyecto actual registrando activos y hallazgos en el Grafo Dual de ARTEX",
-    "Levanta el Mini-Dashboard web de ARTEX en 127.0.0.1:8787 y ábrelo en mi navegador para explorar el Grafo Dual y los hallazgos",
-    "Exporta el informe ejecutivo y técnico de auditoría en Markdown y CSV desde la base SQLite de ARTEX"
+    "Start a security audit of my local server or current project, recording assets and findings in the ARTEX Dual Graph",
+    "Launch the ARTEX web Mini-Dashboard on 127.0.0.1:8787 and open it in my browser to explore the Dual Graph and findings",
+    "Export the executive and technical audit report in Markdown and CSV from the ARTEX SQLite database"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

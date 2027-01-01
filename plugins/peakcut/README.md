@@ -1,51 +1,51 @@
-# PeakCut Pro: Live & AI Clipper Studio (`v1.0.0`) — Clipping en Caliente & Shorts `9:16` en Rust ARM64
+# PeakCut Pro: Live & AI Clipper Studio (`v1.0.0`) — Live Clipping & `9:16` Shorts in Rust ARM64
 
-Plugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta y potencia [`haziqahmedqasmi/PeakCut`](https://github.com/haziqahmedqasmi/PeakCut) (`MIT`) con un servidor MCP en **Rust puro (`509 KB`, `<10 MB` RAM, `0` crates externas)**, aceleración por hardware **GPU `h264_mediacodec`**, seguimiento activo de hablante (**`auto_face`**), **Español nativo (`es`)** y **Clipping en Caliente** sobre *streams* en vivo.
-
----
-
-## 5 Mejoras Pro Exclusivas Frente al PeakCut Original
-
-1. **Clipping en Caliente (`YouTube Live`, `Twitch` y `Kick` en Vivo):**
-   - Graba transmisiones en directo en un búfer rotativo continuo, monitorea picos de volumen (`LOUD`), explosiones de chat en vivo (`CHAT`) y comandos de voz en inglés y español (`"clip that"`, `"clipea"`, `"saca clip"`), o recorta al instante los últimos `N` segundos con `peakcut_live_clip_now`.
-2. **Seguimiento Facial Inteligente `9:16` (`auto_face`) + `gameplay` PiP + `split`:**
-   - Nuevo modo `auto_face` que rastrea horizontalmente el rostro/hablante activo con filtro suavizado EMA + banda muerta en una sola pasada de `ffmpeg`, evitando rostros cortados por la mitad en podcasts y reacciones.
-3. **Español (`es`) y Multilingüe 100% Nativos (Offline Bionic + Cloud Instantáneo):**
-   - Integra **`sherpa-onnx v2.0.2` nativo para Android ARM64 Bionic** (`$PREFIX/opt/sherpa-onnx`, cero errores `glibc` y cero `libsndfile`) con modelos compactos **NVIDIA FastConformer Español (`102 MB`)**, **Parakeet Inglés (`103 MB`)** y **Parakeet v3 25 Idiomas (`464 MB`)**, además de acelerador opcional **Groq / OpenAI Whisper (`<2 s`, `0 MB`)** y ganchos/títulos virales con tildes y `ñ` intactas.
-4. **Codificación por Hardware GPU (`h264_mediacodec`) + Exportación a Galería:**
-   - Renderiza Shorts `1080x1920` con subtítulos karaoke `libass` (`bounce`, `hype`, `clean`) y normalización `-14 LUFS` usando la GPU de Android e indexa los `.mp4` en `/storage/emulated/0/Movies/PeakCut/`.
-5. **Preparación Lista para Whop Content Rewards:**
-   - Incluye `peakcut_whop_campaign_prep` para validar requisitos de campaña (`9:16`, cero marcas de agua, duración, hashtags obligatorios) y calcular proyecciones de pago por CPM.
+Native **ARM64 (`aarch64` + `LSE`)** plugin for **Antigravity for Android** that ports and supercharges [`haziqahmedqasmi/PeakCut`](https://github.com/haziqahmedqasmi/PeakCut) (`MIT`) with a **pure Rust MCP server (`509 KB`, `<10 MB` RAM, `0` external crates)**, **GPU `h264_mediacodec`** hardware acceleration, active speaker tracking (**`auto_face`**), **native Spanish (`es`)** and **Live Clipping** on *streams*.
 
 ---
 
-## Las 12 Herramientas MCP Nativas en Rust
+## 5 Exclusive Pro Improvements Over the Original PeakCut
 
-| Herramienta | Categoría | Función Nativa ARM64 |
+1. **Live Clipping (`YouTube Live`, `Twitch` and `Kick` live):**
+   - Records live broadcasts into a continuous rotating buffer, monitors volume spikes (`LOUD`), live chat bursts (`CHAT`) and English and Spanish voice commands (`"clip that"`, `"clipea"`, `"saca clip"`), or instantly clips the last `N` seconds with `peakcut_live_clip_now`.
+2. **Smart `9:16` Face Tracking (`auto_face`) + `gameplay` PiP + `split`:**
+   - New `auto_face` mode tracks the active face/speaker horizontally with an EMA smoothing filter + deadband in a single `ffmpeg` pass, avoiding faces cut in half in podcasts and reactions.
+3. **100% Native Spanish (`es`) and Multilingual (Offline Bionic + Instant Cloud):**
+   - Integrates **native `sherpa-onnx v2.0.2` for Android ARM64 Bionic** (`$PREFIX/opt/sherpa-onnx`, zero `glibc` errors and zero `libsndfile`) with compact **NVIDIA FastConformer Spanish (`102 MB`)**, **Parakeet English (`103 MB`)** and **Parakeet v3 25 Languages (`464 MB`)** models, plus an optional **Groq / OpenAI Whisper (`<2 s`, `0 MB`)** accelerator and viral hooks/titles with accents and `ñ` intact.
+4. **GPU Hardware Encoding (`h264_mediacodec`) + Gallery Export:**
+   - Renders `1080x1920` Shorts with `libass` karaoke subtitles (`bounce`, `hype`, `clean`) and `-14 LUFS` normalization using the Android GPU, and indexes the `.mp4` files in `/storage/emulated/0/Movies/PeakCut/`.
+5. **Ready for Whop Content Rewards:**
+   - Includes `peakcut_whop_campaign_prep` to validate campaign requirements (`9:16`, no watermarks, duration, required hashtags) and calculate CPM payment projections.
+
+---
+
+## The 12 Native Rust MCP Tools
+
+| Tool | Category | Native ARM64 Function |
 | :--- | :--- | :--- |
-| `peakcut_status` | Diagnóstico | Estado del servidor `:8765`, GPU `h264_mediacodec`, `sherpa-onnx` Bionic, `yt-dlp` + `node`, IA y modelos de voz. |
-| `peakcut_setup` | Bootstrap 1-Click | Instala `FastAPI`/`Uvicorn`/`SQLAlchemy`, configura `sherpa-onnx` Android ARM64 e inicia el estudio web. |
-| `peakcut_studio_server` | Consola Web | Inicia, detiene o abre (`xdg-open`) el Dashboard completo en `http://127.0.0.1:8765/app`. |
-| `peakcut_ai_configure` | Cerebro IA | Configura y prueba `gemini`, `groq`, `openai`, `openrouter`, `anthropic`, `xai` u `ollama`. |
-| `peakcut_speech_models` | Voz Offline | Lista, descarga o elimina modelos locales `int8` (`es` 102 MB, `en` 103 MB, `multi` 464 MB, `ar` 107 MB). |
-| `peakcut_clip_vod` | Videos / Podcasts | Recorta URLs (`YouTube`, `Twitch`, `Kick`) o archivos locales en Android con `auto_face`, `split` o `gameplay`. |
-| `peakcut_live_monitor` | Live en Caliente | Inicia, lista o detiene el monitoreo y recorte automático en vivo mientras el streamer sigue transmitiendo. |
-| `peakcut_live_clip_now` | Botón "¡Clipea!" | Corta, subtitula y renderiza al instante los últimos `5–180 s` de un *stream* activo. |
-| `peakcut_jobs_list` | Cola & Puntajes | Inspecciona trabajos, puntajes de viralidad (`0–100`), hooks y rutas `.mp4` en disco. |
-| `peakcut_clip_rerender` | Re-edición | Re-renderiza cualquier clip cambiando layout (`auto_face`, `split`), estilo (`hype`, `bounce`), hook o tiempos. |
-| `peakcut_export_gallery` | Galería Android | Copia clips terminados a `/storage/emulated/0/Movies/PeakCut/` y dispara el escaneo de `MediaStore`. |
-| `peakcut_whop_campaign_prep` | Monetización | Prepara copys, verifica reglas anti-rechazo y proyecta ganancias CPM para campañas de **Whop Content Rewards**. |
+| `peakcut_status` | Diagnostics | `:8765` server status, `h264_mediacodec` GPU, Bionic `sherpa-onnx`, `yt-dlp` + `node`, AI and voice models. |
+| `peakcut_setup` | 1-Click Bootstrap | Installs `FastAPI`/`Uvicorn`/`SQLAlchemy`, configures `sherpa-onnx` Android ARM64 and starts the web studio. |
+| `peakcut_studio_server` | Web Console | Starts, stops or opens (`xdg-open`) the full Dashboard at `http://127.0.0.1:8765/app`. |
+| `peakcut_ai_configure` | AI Brain | Configures and tests `gemini`, `groq`, `openai`, `openrouter`, `anthropic`, `xai` or `ollama`. |
+| `peakcut_speech_models` | Offline Voice | Lists, downloads or deletes local `int8` models (`es` 102 MB, `en` 103 MB, `multi` 464 MB, `ar` 107 MB). |
+| `peakcut_clip_vod` | Videos / Podcasts | Clips URLs (`YouTube`, `Twitch`, `Kick`) or local files on Android with `auto_face`, `split` or `gameplay`. |
+| `peakcut_live_monitor` | Live Clipping | Starts, lists or stops live monitoring and automatic clipping while the streamer is still broadcasting. |
+| `peakcut_live_clip_now` | "Clip it!" Button | Cuts, captions and renders the last `5–180 s` of an active *stream* instantly. |
+| `peakcut_jobs_list` | Queue & Scores | Inspects jobs, virality scores (`0–100`), hooks and `.mp4` paths on disk. |
+| `peakcut_clip_rerender` | Re-editing | Re-renders any clip changing layout (`auto_face`, `split`), style (`hype`, `bounce`), hook or timings. |
+| `peakcut_export_gallery` | Android Gallery | Copies finished clips to `/storage/emulated/0/Movies/PeakCut/` and triggers `MediaStore` scanning. |
+| `peakcut_whop_campaign_prep` | Monetization | Prepares copy, checks anti-rejection rules and projects CPM earnings for **Whop Content Rewards** campaigns. |
 
 ---
 
-## CLI en Terminal (`$PREFIX/bin/peakcut`)
+## Terminal CLI (`$PREFIX/bin/peakcut`)
 
 ```bash
 peakcut status
 peakcut setup
-peakcut studio open                        # Abre http://127.0.0.1:8765/app en el navegador Android
-peakcut live start https://kick.com/canal  # Clipping en caliente mientras transmite
-peakcut live clip-now 45                   # Saca clip inmediato de los últimos 45 segundos
+peakcut studio open                        # Opens http://127.0.0.1:8765/app in the Android browser
+peakcut live start https://kick.com/channel  # Live clipping while broadcasting
+peakcut live clip-now 45                   # Immediately clips the last 45 seconds
 peakcut clip /sdcard/Download/podcast.mp4 es
 peakcut export <job_id>
 ```

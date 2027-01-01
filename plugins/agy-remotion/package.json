@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "private": true,
   "type": "module",
-  "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS.",
+  "description": "10 native ARM64 Rust MCP tools + the official Remotion 4.0.544 engine ported to Android (Rust musl compositor + Headless Chromium + h264_mediacodec GPU) and official Remotion skills to code, live-preview and render React/TypeScript videos at 60 FPS.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

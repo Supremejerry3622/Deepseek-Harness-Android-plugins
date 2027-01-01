@@ -2,12 +2,12 @@
   "name": "artex-defense",
   "displayName": "ARTEX Blue-Team Defense & Triage",
   "version": "1.0.0",
-  "description": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish).",
+  "description": "6 native ARM64 Rust MCP tools porting the Blue-Team defense suite of ARTEX Global: Sigma rule evaluation engine (atomic + velocity and fan-out correlation), Suricata IDS signatures, MISP/CSV IoC catalog, MITRE ATT&CK v16 Navigator matrix and forensic host triage (Shizuku rish compatible).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Ejecuta un triage forense de solo lectura en este dispositivo y revisa si existen artefactos de proxy MITM o indicadores de escaneo autónomo",
-    "Analiza mis archivos de logs con las 9 reglas Sigma y las firmas Suricata de ARTEX para detectar actividad de agentes IA",
-    "Muéstrame la cobertura MITRE ATT&CK v16 y genera un checklist de hardening Blue-Team para blindar mi API"
+    "Run a read-only forensic triage on this device and check for MITM proxy artifacts or autonomous scanning indicators",
+    "Analyze my log files with the 9 ARTEX Sigma rules and Suricata signatures to detect AI agent activity",
+    "Show me the MITRE ATT&CK v16 coverage and generate a Blue-Team hardening checklist to protect my API"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

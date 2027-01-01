@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "PeakCut Pro: Live & AI Clipper",
-    "description": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765)."
+    "description": "12 native ARM64 Rust MCP tools + the enhanced PeakCut Pro engine for Android: live stream clipping (YouTube, Twitch and Kick while broadcasting) and long videos to 9:16 Shorts with active face tracking (auto_face), Split-Screen, karaoke subtitles in Spanish/English, h264_mediacodec GPU, offline Bionic sherpa-onnx + Groq Whisper and a local Web Dashboard (127.0.0.1:8765)."
   }
 }

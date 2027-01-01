@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish.",
+  "description": "13 native ARM64 Rust MCP tools + the official Unity CLI v1.0.0 ported to build, audit, compile ($0 Cloud CI on Unity 6.3 LTS Personal) and live-debug Unity 2D/3D games at 120-144 FPS on Android: unbroken YAML scenes and .meta GUIDs, anti-stripping shaders, offline .unitypackage, auto APK install and Live Debugger with rish.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

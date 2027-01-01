@@ -1,43 +1,43 @@
-# Unity Studio Android (`v1.0.0`) — Motor Nativo en Rust ARM64 + `unity-cli` v1.0.0 Oficial Porteado
+# Unity Studio Android (`v1.0.0`) — Native Rust ARM64 Engine + Official `unity-cli` v1.0.0 Ported
 
-Plugin oficial nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que une un motor MCP ultrarrápido en **Rust puro (`<10 MB` RAM, arranque instantáneo)** con el **`unity-cli v1.0.0` oficial de Unity Technologies porteado a Android ARM64**, permitiéndote crear, auditar, compilar por **\$0 en la nube** (**Unity 6.3 LTS `6000.3.28f1` Personal**) y depurar en vivo videojuegos **2D y 3D a 120–144 FPS** directamente desde tu teléfono o tablet.
+Official native **ARM64 (`aarch64` + `LSE`)** plugin for **Antigravity for Android** that unites an ultra-fast MCP engine in **pure Rust (`<10 MB` RAM, instant startup)** with the **official `unity-cli v1.0.0` from Unity Technologies ported to Android ARM64**, letting you create, audit, compile for **$0 in the cloud** (**Unity 6.3 LTS `6000.3.28f1` Personal**) and live-debug **2D and 3D games at 120–144 FPS** directly from your phone or tablet.
 
 > [!TIP]
-> **Flujo Completo Zero-PC Verificado en Dispositivo Real:**
-> 1. **Autoría Local sin Roturas:** Genera proyectos **Unity 6.3 LTS (`6000.3.28f1`, 100 % compatible con licencia gratuita Unity Personal)** con controles táctiles, desbloqueo de pantalla **120–144 Hz** (`optimizedFramePacing = false`) y shader `Assets/Resources/NeonLit.shader` inmune al *stripping* de Vulkan/GLES3 (cero pantallas magenta `#FF00FF`).
-> 2. **Compilación Cloud \$0 (`arm64-v8a` IL2CPP):** Compila el `.apk` o `.aab` gratis con **GitHub Actions (`GameCI`)** o **Unity Cloud Build** usando activación OAuth de un toque.
-> 3. **Instalación y Telemetría en Vivo (`rish`):** Instala el `.apk` directo en tu Android, captura excepciones C#/IL2CPP en `logcat -s Unity` y mide FPS reales, hercios de pantalla (`SurfaceFlinger`), `PSS` RAM y temperatura.
+> **Complete Zero-PC Flow Verified on a Real Device:**
+> 1. **Break-proof local authoring:** generates **Unity 6.3 LTS (`6000.3.28f1`, 100% compatible with the free Unity Personal license)** projects with touch controls, **120–144 Hz** screen unlock (`optimizedFramePacing = false`) and an `Assets/Resources/NeonLit.shader` shader immune to Vulkan/GLES3 *stripping* (zero magenta `#FF00FF` screens).
+> 2. **$0 Cloud build (`arm64-v8a` IL2CPP):** compile the `.apk` or `.aab` for free with **GitHub Actions (`GameCI`)** or **Unity Cloud Build** using one-tap OAuth activation.
+> 3. **Install and live telemetry (`rish`):** install the `.apk` straight onto your Android, capture C#/IL2CPP exceptions in `logcat -s Unity` and measure real FPS, screen hertz (`SurfaceFlinger`), `PSS` RAM and temperature.
 
 ---
 
-## Las 13 Herramientas MCP Nativas en Rust
+## The 13 Native Rust MCP Tools
 
-| Herramienta | Departamento | Función Nativa ARM64 |
+| Tool | Department | Native ARM64 Function |
 | :--- | :--- | :--- |
-| `unity_status` | Diagnóstico | Verifica el motor Rust ARM64, estado y sesión OAuth de `unity-cli v1.0.0`, conexión `rish`/ADB y herramientas Cloud (`gh`, `git`). |
-| `unity_cli_exec` | CLI Oficial | Ejecuta cualquier subcomando oficial de **`unity-cli v1.0.0`** en Android (`releases`, `docs`, `auth`, `license`, `projects`, `vcs diff/blame/guid`, `pipeline cloud-build`) con salida JSON limpia. |
-| `unity_cli_setup` | Auto-Instalador | Descarga desde el CDN de Unity y parchea automáticamente `unity-linux-arm64` + `glibc` de 31 bytes + shim `libunity_android_compat.so` (`ENOSYS` para syscalls `217/218/219`) y wrappers `$PREFIX/bin/{unity,agy-unity}`. |
-| `unity_project_create` | Motor 2D/3D | Crea proyectos **Unity 6.3 LTS (`6000.3.28f1`)** 2D o 3D preconfigurados para Android `arm64-v8a` IL2CPP, 120–144 Hz, *New Input System* táctil, `Resources/NeonLit.shader`, `.meta` deterministas y workflow CI \$0. |
-| `unity_script_create` | Scripting C# | Crea o actualiza scripts `.cs`, shaders o UI Toolkit validando coincidencia exacta `class == archivo` en `MonoBehaviour` y generando su `.meta` con GUID determinista. |
-| `unity_scene_build` | Serializador YAML | Construye escenas `.unity` y `.prefab` (`%YAML 1.1`) puras en Rust con cámara, luz, primitivas 2D/3D, colisionadores, `Rigidbody` y enlace de scripts por `guid`. |
-| `unity_yaml_audit` | QA Pre-Vuelo | Audita en `<1s` antes de compilar: repara `.meta` faltantes, detecta GUIDs duplicados, verifica enlaces `&fileID` en escenas/prefabs y valida llaves/clases C#. |
-| `unity_package_io` | Paquetes Offline | Motor `.unitypackage` puro en Rust (`tar.gz`): inspecciona (`inspect`), importa (`import`) o exporta (`export`) carpetas `Assets/` conservando sus GUIDs. |
-| `unity_asset_opt` | Arte 3D y Audio | Inspecciona presupuestos móviles de modelos `.glb` (triángulos, huesos, *draw calls*) y masteriza audio `.wav` sin latencia (`0 ms` attack, `-1.0 dBFS` y loops BGM). |
-| `unity_ci_workflow` | Cloud Build \$0 | Orquesta compilaciones gratuitas en **GitHub Actions (`GameCI`)**: `scaffold` (con limpieza de ~35 GB de disco y activación Personal automática), `trigger`, `status`, `logs` de errores `CS...` y `download_apk`. |
-| `unity_apk_deploy` | Despliegue APK | Instala tu `.apk` en el teléfono vía `rish` (auto-resolviendo cambios de firma `INSTALL_FAILED_UPDATE_INCOMPATIBLE`), limpia `logcat` y lanza el juego en pantalla. |
-| `unity_live_debug` | Live Debugger | Captura en vivo `logcat -s Unity` (excepciones C#, shaders, `Debug.Log`) junto a FPS, `gfxinfo`, tasa de refresco real (`60/120/144 Hz`), RAM `PSS` y temperatura de batería. |
-| `unity_remote_mcp` | Puente Remoto | Puente HTTP JSON-RPC opcional para controlar un Unity 6 Editor abierto en PC/Mac vía Wi-Fi local o Tailscale. |
+| `unity_status` | Diagnostics | Checks the ARM64 Rust engine, `unity-cli v1.0.0` status and OAuth session, `rish`/ADB connection and Cloud tools (`gh`, `git`). |
+| `unity_cli_exec` | Official CLI | Runs any official **`unity-cli v1.0.0`** subcommand on Android (`releases`, `docs`, `auth`, `license`, `projects`, `vcs diff/blame/guid`, `pipeline cloud-build`) with clean JSON output. |
+| `unity_cli_setup` | Auto-Installer | Downloads from the Unity CDN and automatically patches `unity-linux-arm64` + a 31-byte `glibc` + the `libunity_android_compat.so` shim (`ENOSYS` for syscalls `217/218/219`) and `$PREFIX/bin/{unity,agy-unity}` wrappers. |
+| `unity_project_create` | 2D/3D Engine | Creates **Unity 6.3 LTS (`6000.3.28f1`)** 2D or 3D projects preconfigured for Android `arm64-v8a` IL2CPP, 120–144 Hz, touch *New Input System*, `Resources/NeonLit.shader`, deterministic `.meta` files and a $0 CI workflow. |
+| `unity_script_create` | C# Scripting | Creates or updates `.cs` scripts, shaders or UI Toolkit assets, validating exact `class == file` matching in `MonoBehaviour` and generating its `.meta` with a deterministic GUID. |
+| `unity_scene_build` | YAML Serializer | Builds pure `.unity` scenes and `.prefab` files (`%YAML 1.1`) in Rust with camera, light, 2D/3D primitives, colliders, `Rigidbody` and script binding by `guid`. |
+| `unity_yaml_audit` | Pre-Flight QA | Audits in `<1s` before compiling: repairs missing `.meta` files, detects duplicate GUIDs, verifies `&fileID` links in scenes/prefabs and validates C# keys/classes. |
+| `unity_package_io` | Offline Packages | Pure Rust `.unitypackage` engine (`tar.gz`): inspects (`inspect`), imports (`import`) or exports (`export`) `Assets/` folders preserving their GUIDs. |
+| `unity_asset_opt` | 3D Art and Audio | Inspects mobile budgets of `.glb` models (triangles, bones, *draw calls*) and masters `.wav` audio with zero latency (`0 ms` attack, `-1.0 dBFS` and BGM loops). |
+| `unity_ci_workflow` | $0 Cloud Build | Orchestrates free builds in **GitHub Actions (`GameCI`)**: `scaffold` (with ~35 GB disk cleanup and automatic Personal activation), `trigger`, `status`, `CS...` error `logs` and `download_apk`. |
+| `unity_apk_deploy` | APK Deployment | Installs your `.apk` on the phone via `rish` (auto-resolving signature-change `INSTALL_FAILED_UPDATE_INCOMPATIBLE`), clears `logcat` and launches the game on screen. |
+| `unity_live_debug` | Live Debugger | Captures live `logcat -s Unity` (C# exceptions, shaders, `Debug.Log`) alongside FPS, `gfxinfo`, real refresh rate (`60/120/144 Hz`), `PSS` RAM and battery temperature. |
+| `unity_remote_mcp` | Remote Bridge | Optional HTTP JSON-RPC bridge to control an open Unity 6 Editor on PC/Mac over local Wi-Fi or Tailscale. |
 
 ---
 
-## Activación Rápida del `unity-cli` Oficial
+## Quick Activation of the Official `unity-cli`
 
-Las **13 herramientas MCP en Rust** arrancan en `<2 ms` apenas instalas el plugin desde el Marketplace. Para descargar y activar el binario oficial **`unity-cli v1.0.0`** en terminal (o al ejecutar `unity` por primera vez):
+The **13 Rust MCP tools** start in `<2 ms` as soon as you install the plugin from the Marketplace. To download and activate the official **`unity-cli v1.0.0`** binary in a terminal (or when running `unity` for the first time):
 
 ```bash
-# Instala y parchea automaticamente unity-linux-arm64 v1.0.0 + glibc:
+# Installs and patches unity-linux-arm64 v1.0.0 + glibc automatically:
 agy-unity setup
 
-# Inicia sesion OAuth con tu cuenta gratuita de Unity Personal:
+# Signs in via OAuth with your free Unity Personal account:
 unity auth login
 ```

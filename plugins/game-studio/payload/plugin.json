@@ -2,12 +2,12 @@
   "name": "game-studio",
   "displayName": "Game Studio 2D/3D",
   "version": "2.0.0",
-  "description": "16 herramientas MCP nativas en Rust ARM64 + GDExtension (C/C++/Rust) + Exportador Local de APK sin nube para Godot 4.7 Vulkan (120-144 FPS): shaders .gdshader y MultiMesh GPU Instancing (5,000+ unidades), Sprite Atlas multinucleo (PNG/WebP/TGA/DDS), optimizador 3D GLB + LODs, audio WAV 0-ms y Live Debugger 144 Hz con rish.",
+  "description": "16 native ARM64 Rust MCP tools + GDExtension (C/C++/Rust) + cloud-free local APK exporter for Godot 4.7 Vulkan (120-144 FPS): .gdshader shaders and MultiMesh GPU Instancing (5,000+ units), multi-core Sprite Atlas (PNG/WebP/TGA/DDS), GLB 3D optimizer + LODs, 0-ms WAV audio and 144 Hz Live Debugger with rish.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Crea un proyecto 3D en Godot 4.7 con GDExtension nativo ARM64 (NativeMobaCore), shader Vulkan y enjambre MultiMesh listo para exportar APK en local",
-    "Compila e instala mi juego de Godot 4 en un APK nativo ARM64 sin nube (godot_apk_build_deploy) y mide los 144 FPS reales y logs con rish",
-    "Empaqueta mis sprites (.png/.tga/.dds/.webp) en un Atlas 2D con mapas normales, optimiza modelos 3D .glb con LODs y elimina la latencia del audio"
+    "Create a Godot 4.7 3D project with a native ARM64 GDExtension (NativeMobaCore), Vulkan shader and MultiMesh swarm ready to export as a local APK",
+    "Compile and install my Godot 4 game into a native ARM64 APK without the cloud (godot_apk_build_deploy) and measure real 144 FPS and logs with rish",
+    "Pack my sprites (.png/.tga/.dds/.webp) into a 2D Atlas with normal maps, optimize .glb 3D models with LODs and remove audio latency"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"

@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "ARTEX API & Surface Recon",
-    "description": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph."
+    "description": "6 native ARM64 Rust MCP tools + non-destructive skills ported from ARTEX Global (api-recon & scopesentry): recursive harvesting of JS/webpack/Vite bundles, SPA route map and RBAC permission reconstruction, source-code route scanning, Shadow API detection (OpenAPI diff) and DNS/HTTP enrichment into the Asset Graph."
   }
 }

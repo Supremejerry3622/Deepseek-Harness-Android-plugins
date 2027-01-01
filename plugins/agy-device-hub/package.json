@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Centro portatil nativo en Rust ARM64 para diagnosticar y reparar PCs (Windows, macOS, Ubuntu por LAN, Tailscale o cable USB Tethering) y otros telefonos Android (por Depuracion Inalambrica Wi-Fi/Hotspot o cable USB OTG via puente UsbManager de Antigravity).",
+  "description": "Native ARM64 Rust portable hub for diagnosing and repairing PCs (Windows, macOS, Ubuntu over LAN, Tailscale or USB tethering) and other Android phones (via Wi-Fi/Hotspot wireless debugging or a USB OTG cable through the Antigravity UsbManager bridge).",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",

@@ -2,12 +2,12 @@
   "name": "cli-anything",
   "displayName": "CLI-Anything Studio & Hub",
   "version": "1.0.0",
-  "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio.",
+  "description": "10 native ARM64 Rust MCP tools + the official HKUDS/CLI-Anything engine and cli-hub v0.4.1 ported to Android: explore and install 100+ agent-native CLIs in <3s (with ARM64 compatibility traffic light, agy-fix-paths and SKILL.md auto-sync), run Capability Matrices and generate/validate new PEP 420 harnesses (52/52 HARNESS.md checks) from any repository.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Busca en CLI-Hub todas las herramientas compatibles nativamente con Android ARM64 para diagramas, bases vectoriales o automatización e instala mermaid",
-    "Analiza mi proyecto o un repositorio de GitHub y genera un CLI agent-native completo con salida --json, undo/redo, REPL y validación 52/52 de HARNESS.md",
-    "Explora las Matrices de Capacidades de CLI-Anything y ejecuta un preflight en mi Android para ver qué proveedores están listos"
+    "Search CLI-Hub for all tools natively compatible with Android ARM64 for diagrams, vector databases or automation and install mermaid",
+    "Analyze my project or a GitHub repository and generate a complete agent-native CLI with --json output, undo/redo, REPL and 52/52 HARNESS.md validation",
+    "Explore the CLI-Anything Capability Matrices and run a preflight on my Android to see which providers are ready"
   ],
   "author": {
     "name": "Yhoanes / Antigravity Android ARM64"
