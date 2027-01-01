@@ -8,7 +8,16 @@ Each plugin ships as a DSH bundle that:
 - starts the plugin's native ARM64 MCP server(s) through `@deepseek-ai/dsh-mcp-client` with `toolLoading: on-demand`, so hundreds of tools stay out of the prompt until needed,
 - carries its own payload (`payload/`), icon, title/description, and README, so the bundle is self-contained and portable.
 
-**17 plugins · 78 skills · 16 MCP servers**
+**17 ported plugins · 78 skills · 16 MCP servers**
+
+Every plugin in the market index is tagged by origin, so you can tell my plugins apart from the ported ones at a glance:
+
+| Category / label | Meaning | Author |
+| :--- | :--- | :--- |
+| **Ported from Antigravity** (`ported`) | Converted from Yhoanes' Antigravity Android catalog | Yhoanes (original) · ported by Supremejerry3622 |
+| **Original — by Supremejerry3622** (`original`) | Written/maintained by me | Supremejerry3622 |
+
+In **Plugins → Discover** these show up as category pills, filter labels, and tags on each card.
 
 ---
 
@@ -115,6 +124,30 @@ args:
 ```
 
 So the same bundle works wherever it is installed.
+
+---
+
+## Adding your own (original) plugin
+
+New plugins you write yourself are classified as **original** automatically — no edits to the generator needed. Just create `plugins/<slug>/` as a normal DSH bundle, then satisfy **at least one** of:
+
+- `package.json` → `"name": "@supremejerry3622/<slug>"` (recommended for your own plugins), **or**
+- `package.json` → `"author": "Supremejerry3622"`, **or**
+- `package.json` → `"metadata": { "origin": "original" }`
+
+Anything without those markers is treated as **ported** from Yhoanes. After adding the plugin:
+
+```sh
+git add plugins/<slug>
+git commit -m "Add <slug> plugin"
+node ../review/gen-index.mjs "$(git rev-parse HEAD)"
+git add index.json && git commit -m "Update market index"
+git push origin main
+```
+
+The generator preserves the curated order for ported plugins, appends original plugins alphabetically, sets `author`, `metadata.category` and `metadata.labels`, and writes the index that Discover reads.
+
+> Tip: ported bundles use the `@local/antigravity-<name>` package prefix. Using `@supremejerry3622/<slug>` for your own plugins keeps their package names globally unique too.
 
 ---
 

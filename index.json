@@ -4,7 +4,33 @@
     "en": "DeepSeek Harness Android Plugins"
   },
   "description": {
-    "en": "Native ARM64/Bionic Android plugins converted to DeepSeek Harness bundles from the Antigravity Android plugin catalog."
+    "en": "Ported Antigravity Android plugins and original plugins by Supremejerry3622, packaged as DeepSeek Harness bundles."
+  },
+  "metadata": {
+    "categories": {
+      "ported": {
+        "title": {
+          "en": "Ported from Antigravity"
+        }
+      },
+      "original": {
+        "title": {
+          "en": "Original — by Supremejerry3622"
+        }
+      }
+    },
+    "labels": {
+      "ported": {
+        "title": {
+          "en": "Ported"
+        }
+      },
+      "original": {
+        "title": {
+          "en": "Original"
+        }
+      }
+    }
   },
   "plugins": [
     {
@@ -16,29 +42,33 @@
         "en": "Native Android ARM64 Rust MCP & CLI video/3D studio: Bare-Metal Blender 5.0 Headless (Cycles + OpenImageDenoise) + universal Agentic 3D Director skill for any custom 3D world, Rust 48kHz stereo music/SFX DSP, 16:9 YouTube & 9:16 TikToks via GPU h264_mediacodec, CapCut & Shizuku."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/agy-video-studio/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/agy-video-studio"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "3.0.2",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/agy-video-studio"
           }
         }
@@ -53,29 +83,33 @@
         "en": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765)."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/peakcut/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/peakcut"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/peakcut"
           }
         }
@@ -90,29 +124,33 @@
         "en": "Centro portatil nativo en Rust ARM64 para diagnosticar y reparar PCs (Windows, macOS, Ubuntu por LAN, Tailscale o cable USB Tethering) y otros telefonos Android (por Depuracion Inalambrica Wi-Fi/Hotspot o cable USB OTG via puente UsbManager de Antigravity)."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/agy-device-hub/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/agy-device-hub"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/agy-device-hub"
           }
         }
@@ -127,29 +165,33 @@
         "en": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/agy-remotion/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/agy-remotion"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.1",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/agy-remotion"
           }
         }
@@ -164,29 +206,33 @@
         "en": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/craft-anything/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/craft-anything"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "0.5.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/craft-anything"
           }
         }
@@ -201,29 +247,33 @@
         "en": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/cli-anything/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/cli-anything"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/cli-anything"
           }
         }
@@ -238,29 +288,33 @@
         "en": "12 herramientas MCP nativas en Rust ARM64 + SQLite WAL porteando el motor de auditoría autorizada de ARTEX Global: Grafo Dual (Asset Graph + Exploration Graph), todolist multi-ronda, trazas compartidas entre subagentes, Hook PreToolUse (artex-guard) y Mini-Dashboard Web local (127.0.0.1:8787) con exportación Markdown/CSV."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/artex-audit/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/artex-audit"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/artex-audit"
           }
         }
@@ -275,29 +329,33 @@
         "en": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/artex-recon/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/artex-recon"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/artex-recon"
           }
         }
@@ -312,29 +370,33 @@
         "en": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish)."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/artex-defense/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/artex-defense"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/artex-defense"
           }
         }
@@ -349,29 +411,33 @@
         "en": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/unity-android/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/unity-android"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/unity-android"
           }
         }
@@ -386,29 +452,33 @@
         "en": "16 herramientas MCP nativas en Rust ARM64 + GDExtension (C/C++/Rust) + Exportador Local de APK sin nube para Godot 4.7 Vulkan (120-144 FPS): shaders .gdshader y MultiMesh GPU Instancing (5,000+ unidades), Sprite Atlas multinucleo (PNG/WebP/TGA/DDS), optimizador 3D GLB + LODs, audio WAV 0-ms y Live Debugger 144 Hz con rish."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/game-studio/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/game-studio"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "2.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/game-studio"
           }
         }
@@ -423,29 +493,33 @@
         "en": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + Bionic Git/GH OAuth bridge — 100% local on Android without Docker."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/github/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/github"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "2.1.2-android",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/github"
           }
         }
@@ -460,29 +534,33 @@
         "en": "Android ARM64 Chromium automation, DOM/network inspection, Core Web Vitals debugging, and a built-in interactive Live Browser MCP App panel (shared CDP session with real-time view & touch takeover)."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/chrome-devtools-plugin/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/chrome-devtools-plugin"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "2.0.0-android",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/chrome-devtools-plugin"
           }
         }
@@ -497,29 +575,33 @@
         "en": "Core tools and knowledge required to develop for Android."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/android-cli-plugin/icon.png",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/android-cli-plugin"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.16625374-android",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/android-cli-plugin"
           }
         }
@@ -534,29 +616,33 @@
         "en": "Curated collection of agent skills for science tasks."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/science/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/science"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.3.2-android",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/science"
           }
         }
@@ -571,29 +657,33 @@
         "en": "Puente nativo en Rust ARM64 de permisos uid=2000(shell) sin Shizuku externo: emparejamiento ADB inalambrico con llave RSA persistente, modo local 127.0.0.1:5555 inmune a apagar el Wi-Fi, auto-descubrimiento mDNS 0% bateria y wrapper inteligente rish con fallback anti-bloqueo de 2s para MIUI/HyperOS."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/agy-adb-bridge/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/agy-adb-bridge"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.1",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/agy-adb-bridge"
           }
         }
@@ -608,29 +698,33 @@
         "en": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales."
       },
       "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/agy-office-studio/icon.svg",
-      "author": "Yhoanes (original plugins) / converted for DeepSeek Harness",
+      "author": "Yhoanes (original) · ported to DeepSeek Harness by Supremejerry3622",
       "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
       "repository": {
         "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
         "directory": "plugins/agy-office-studio"
       },
       "metadata": {
+        "category": "ported",
         "keywords": [
           "antigravity",
           "android",
           "arm64",
           "mcp",
           "rust"
+        ],
+        "labels": [
+          "ported"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798828808,
+          "publishTimestamp": 1798830831,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "a843dcf3a43bca04cd621afc1fa2aa19aedf5d81",
+            "commit": "1c20c11a752dcd4fa9638d9558038856c6b9b0c7",
             "path": "plugins/agy-office-studio"
           }
         }
