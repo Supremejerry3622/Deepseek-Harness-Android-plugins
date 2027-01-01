@@ -22,15 +22,20 @@ fi
 /system/bin/chmod 0755 \
     "$TARGET_DIR/install-plugin.sh" \
     "$TARGET_DIR/mcp/bin/start-mcp.sh" \
+    "$TARGET_DIR/mcp/bin/bloodshot" \
     "$TARGET_DIR/mcp/bin/bloodshot-setup" \
     "$TARGET_DIR/mcp/server.mjs"
 
 # Self-heal CLI wrappers in $PREFIX/bin (never touch $HOME/runtime/bin)
+cat > "$PREFIX/bin/bloodshot" <<EOF
+#!/system/bin/sh
+exec /system/bin/sh "$TARGET_DIR/mcp/bin/bloodshot" "\$@"
+EOF
 cat > "$PREFIX/bin/bloodshot-setup" <<EOF
 #!/system/bin/sh
 exec /system/bin/sh "$TARGET_DIR/mcp/bin/bloodshot-setup" "\$@"
 EOF
-/system/bin/chmod 0755 "$PREFIX/bin/bloodshot-setup"
+/system/bin/chmod 0755 "$PREFIX/bin/bloodshot" "$PREFIX/bin/bloodshot-setup"
 
 echo "================================================================="
 echo " Plugin Bloodshot Film Studio v1.0.0 (Node MCP + official skill) ready"

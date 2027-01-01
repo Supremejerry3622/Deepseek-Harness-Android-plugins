@@ -17,6 +17,24 @@ export HOME PREFIX
 export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 /system/bin/mkdir -p "$TMPDIR" 2>/dev/null || true
 
+# Self-heal CLI wrappers in $PREFIX/bin (never touch $HOME/runtime/bin).
+/system/bin/mkdir -p "$PREFIX/bin" 2>/dev/null || true
+BLOODSHOT_CLI="$PLUGIN_DIR/mcp/bin/bloodshot"
+if [ -f "$BLOODSHOT_CLI" ] && [ ! -e "$PREFIX/bin/bloodshot" ]; then
+    cat > "$PREFIX/bin/bloodshot" <<EOF
+#!/system/bin/sh
+exec /system/bin/sh "$BLOODSHOT_CLI" "\$@"
+EOF
+    /system/bin/chmod 0755 "$PREFIX/bin/bloodshot" 2>/dev/null || true
+fi
+if [ -f "$PLUGIN_DIR/mcp/bin/bloodshot-setup" ] && [ ! -e "$PREFIX/bin/bloodshot-setup" ]; then
+    cat > "$PREFIX/bin/bloodshot-setup" <<EOF
+#!/system/bin/sh
+exec /system/bin/sh "$PLUGIN_DIR/mcp/bin/bloodshot-setup" "\$@"
+EOF
+    /system/bin/chmod 0755 "$PREFIX/bin/bloodshot-setup" 2>/dev/null || true
+fi
+
 [ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
 
 if [ -f "$PREFIX/lib/libandroid-support.so" ]; then

@@ -4,6 +4,24 @@
 
 ---
 
+## CLI
+
+The plugin installs a `bloodshot` command in `$PREFIX/bin` (and `bloodshot-setup`). It works offline for bundled content and forwards upstream commands to the real Bloodshot CLI when one is available:
+
+```sh
+bloodshot help
+bloodshot status
+bloodshot reference list
+bloodshot reference camera.md
+bloodshot examples
+bloodshot version
+# forwarded to the real Bloodshot CLI:
+bloodshot catalog "Scene3D.diffuser" --limit 3 --json
+bloodshot verify copper_relay
+```
+
+The wrapper is created by `payload/install-plugin.sh` and self-healed by `start-mcp.sh` on every MCP start.
+
 ## What's inside
 
 - **Official skill** — `skills/bloodshot/SKILL.md` and its 19 references (camera, lighting, materials, geometry, simulation, sound, rendering, QA, …), 3 `.blood` examples and the `shot` script.

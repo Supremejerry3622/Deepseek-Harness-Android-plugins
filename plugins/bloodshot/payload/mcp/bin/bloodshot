@@ -1,0 +1,146 @@
+#!/system/bin/sh
+# bloodshot — DSH Android plugin CLI wrapper.
+#
+# Works with or without the upstream Bloodshot CLI:
+#   bloodshot help | status | setup | version
+#   bloodshot reference [list|<name>]   read bundled official references offline
+#   bloodshot examples | docs | skill   list bundled examples/docs/skill
+#   bloodshot <any upstream command>    forwards to the real Bloodshot CLI
+#
+# Upstream CLI resolution: $BLOODSHOT_BIN, a `bloodshot` binary on PATH
+# (excluding this wrapper), ~/.local/bin/bloodshot, $PREFIX/bin/bloodshot-cli,
+# or scripts/bloodshot in $BLOODSHOT_PROJECT / the current checkout.
+set -eu
+
+SELF="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)/$(/system/bin/basename -- "$0")"
+SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
+
+# Locate the plugin payload (bin/ -> mcp/ -> payload/).
+PLUGIN_DIR=""
+for cand in \
+    "$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)" \
+    "${BLOODSHOT_PLUGIN_DIR:-}"; do
+    if [ -n "$cand" ] && [ -f "$cand/skills/bloodshot/SKILL.md" ]; then PLUGIN_DIR="$cand"; break; fi
+done
+if [ -z "$PLUGIN_DIR" ]; then
+    echo "bloodshot: cannot locate plugin payload from $SCRIPT_DIR" >&2
+    exit 1
+fi
+
+SKILL_DIR="$PLUGIN_DIR/skills/bloodshot"
+DOCS_DIR="$PLUGIN_DIR/docs"
+
+if [ -z "${HOME:-}" ]; then HOME="/data/user/0/com.dsh/files"; fi
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+
+usage() {
+    cat <<'EOF'
+bloodshot — Bloodshot Film Studio (DSH Android plugin CLI)
+
+Offline commands (no upstream CLI needed):
+  bloodshot help                     show this help
+  bloodshot version                  plugin and CLI versions
+  bloodshot status                   CLI detection and bundled content
+  bloodshot reference [list|<name>]  read bundled references (e.g. camera.md)
+  bloodshot examples                 list bundled .blood examples
+  bloodshot docs                     list bundled docs
+  bloodshot skill                    print the bundled SKILL.md path
+
+Upstream commands (forwarded to the real Bloodshot CLI when found):
+  catalog <query> [--limit N] [--json]
+  list [folder] [--names]
+  probe --json
+  verify <film> [--json]
+  render <film> [out.mp4] [--from f60] [--to f120]
+  qa ...
+  setup | check | build | sheet | image | frames | measure ...
+
+The standalone Bloodshot CLI is published for macOS arm64 and Linux x86_64.
+Set BLOODSHOT_BIN=/path/to/binary or BLOODSHOT_PROJECT=/path/to/checkout
+(a checkout with scripts/bloodshot), or install it with:
+  curl -fsSL https://anoma.ly/release/bloodshot/cli/stable/install | sh
+EOF
+}
+
+find_upstream() {
+    # 1. explicit binary
+    if [ -n "${BLOODSHOT_BIN:-}" ] && [ -x "${BLOODSHOT_BIN}" ]; then echo "$BLOODSHOT_BIN"; return 0; fi
+    # 2. `bloodshot` on PATH, excluding this wrapper and our $PREFIX/bin wrapper
+    old_ifs=$IFS; IFS=:
+    for d in ${PATH:-}; do
+        [ -n "$d" ] || continue
+        c="$d/bloodshot"
+        if [ -x "$c" ] && [ "$c" != "$SELF" ] && [ "$c" != "$PREFIX/bin/bloodshot" ]; then echo "$c"; IFS=$old_ifs; return 0; fi
+    done
+    IFS=$old_ifs
+    # 3. standard install locations
+    for c in "$HOME/.local/bin/bloodshot" "$PREFIX/bin/bloodshot-cli"; do
+        if [ -x "$c" ]; then echo "$c"; return 0; fi
+    done
+    # 4. checkout launcher
+    for p in "${BLOODSHOT_PROJECT:-}" "$PWD"; do
+        [ -n "$p" ] || continue
+        if [ -f "$p/scripts/bloodshot" ]; then echo "$p/scripts/bloodshot"; return 0; fi
+    done
+    return 1
+}
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift || true
+
+case "$cmd" in
+    help|-h|--help) usage; exit 0 ;;
+    version|--version|-v)
+        echo "bloodshot-plugin 1.1.0 (DSH Android)"
+        up="$(find_upstream 2>/dev/null || true)"
+        if [ -n "$up" ]; then
+            case "$up" in
+                */scripts/bloodshot) (cd "$(CDPATH= cd -- "$(dirname -- "$up")/.." && pwd)" && bash "$up" --version 2>/dev/null) || true ;;
+                *) "$up" --version 2>/dev/null || true ;;
+            esac
+        else
+            echo "upstream CLI: not installed (references work offline)"
+        fi
+        exit 0 ;;
+    status|setup)
+        exec /system/bin/sh "$SCRIPT_DIR/bloodshot-setup" "$@" ;;
+    reference)
+        sub="${1:-list}"
+        if [ "$sub" = "list" ] || [ -z "$sub" ]; then
+            echo "Bundled references ($SKILL_DIR/references):"
+            ls "$SKILL_DIR/references" 2>/dev/null | sed 's/^/  /'
+            exit 0
+        fi
+        f="$SKILL_DIR/references/$sub"
+        [ -f "$f" ] || f="$SKILL_DIR/$sub"
+        if [ -f "$f" ]; then cat "$f"; else echo "bloodshot: reference not found: $sub" >&2; exit 1; fi
+        exit 0 ;;
+    examples)
+        echo "Bundled examples ($SKILL_DIR/examples):"
+        ls "$SKILL_DIR/examples" 2>/dev/null | sed 's/^/  /'
+        exit 0 ;;
+    docs)
+        echo "Bundled docs ($DOCS_DIR):"
+        ls "$DOCS_DIR" 2>/dev/null | sed 's/^/  /'
+        exit 0 ;;
+    skill)
+        echo "$SKILL_DIR/SKILL.md" ;;
+    *)
+        up="$(find_upstream 2>/dev/null || true)"
+        if [ -z "$up" ]; then
+            echo "bloodshot: upstream Bloodshot CLI not found for '$cmd'." >&2
+            echo "Use: bloodshot reference [list|<name>] | examples | docs | status" >&2
+            echo "Or set BLOODSHOT_BIN=/path/to/bloodshot or BLOODSHOT_PROJECT=/path/to/checkout." >&2
+            exit 127
+        fi
+        case "$up" in
+            */scripts/bloodshot)
+                root="$(CDPATH= cd -- "$(/system/bin/dirname -- "$up")/.." && pwd)"
+                cd "$root"
+                exec bash "$up" "$cmd" "$@" ;;
+            *)
+                exec "$up" "$cmd" "$@" ;;
+        esac ;;
+esac
