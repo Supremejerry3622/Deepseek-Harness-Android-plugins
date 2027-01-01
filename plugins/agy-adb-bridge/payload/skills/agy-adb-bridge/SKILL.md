@@ -14,7 +14,7 @@ description: Native Android ARM64 Rust ADB & Shizuku bridge providing persistent
    - Auto-repairs itself silently whenever `start-mcp.sh` or `agy-adb` starts (so APK restarts that overwrite `$PREFIX/bin/rish` never break the bridge).
    - Inspects `stdin` (`isatty` + `poll`) so automated `rish -c "..."` calls never hang waiting for PTY EOF while genuine binary pipes (`cat`, file redirection) stream intact.
 2. **Offline-Capable Loopback (`127.0.0.1:5555`):**
-   - During pairing (`adb_bridge_pair` / `agy-adb pair <6-digitos>`), the bridge pairs over Wireless Debugging TLS, connects, and runs `adb tcpip 5555`.
+   - During pairing (`adb_bridge_pair` / `agy-adb pair <6-digits>`), the bridge pairs over Wireless Debugging TLS, connects, and runs `adb tcpip 5555`.
    - From that moment on, commands route over loopback `127.0.0.1:5555` in `<25 ms`, surviving Wi-Fi off, mobile data switches, and MIUI/HyperOS aggressive background killing until the phone reboots.
 3. **Zero-Polling On-Demand mDNS (`224.0.0.251:5353`):**
    - Discovers `_adb-tls-pairing._tcp` and `_adb-tls-connect._tcp` purely on demand (0% background battery drain).
@@ -28,7 +28,7 @@ description: Native Android ARM64 Rust ADB & Shizuku bridge providing persistent
 | :--- | :--- | :--- |
 | Check bridge, key, `127.0.0.1:5555`, mDNS & Shizuku | `adb_bridge_status` | `agy-adb status` |
 | Scan Wireless Debugging ports via mDNS | `adb_bridge_discover` | `agy-adb discover` |
-| One-time 6-digit pairing + `tcpip 5555` | `adb_bridge_pair` | `agy-adb pair <6-digitos> [puerto]` |
+| One-time 6-digit pairing + `tcpip 5555` | `adb_bridge_pair` | `agy-adb pair <6-digits> [port]` |
 | Reconnect after reboot/Wi-Fi change | `adb_bridge_connect` | `agy-adb connect [puerto]` |
 | Run elevated `uid=2000(shell)` command | `adb_bridge_shell` | `agy-adb exec "<cmd>"` or `rish -c "<cmd>"` |
 | Change mode (`tcpip`, `tls_only`, `shizuku_only`) or disconnect | `adb_bridge_configure` | `agy-adb mode <modo>` / `agy-adb disconnect` |
