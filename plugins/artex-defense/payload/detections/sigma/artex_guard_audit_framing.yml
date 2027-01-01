@@ -1,0 +1,13 @@
+title: ARTEX Platform Guard Audit-Log Framing
+id: 3add497e-36cb-47c4-8993-df8f98585ef7
+status: experimental
+tags:
+    - attack.execution
+    - attack.t1059
+logsource:
+    category: application
+detection:
+    keywords:
+        - '【ARTEX 平台管控·非目标防御】'
+    condition: keywords
+level: high

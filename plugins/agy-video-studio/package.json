@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-agy-video-studio",
+  "version": "3.0.2",
+  "private": true,
+  "type": "module",
+  "description": "Native Android ARM64 Rust MCP & CLI video/3D studio: Bare-Metal Blender 5.0 Headless (Cycles + OpenImageDenoise) + universal Agentic 3D Director skill for any custom 3D world, Rust 48kHz stereo music/SFX DSP, 16:9 YouTube & 9:16 TikToks via GPU h264_mediacodec, CapCut & Shizuku.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

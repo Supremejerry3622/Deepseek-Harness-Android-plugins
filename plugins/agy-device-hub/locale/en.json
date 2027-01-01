@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AGY Device Hub (Rescue Bridge)",
+    "description": "Centro portatil nativo en Rust ARM64 para diagnosticar y reparar PCs (Windows, macOS, Ubuntu por LAN, Tailscale o cable USB Tethering) y otros telefonos Android (por Depuracion Inalambrica Wi-Fi/Hotspot o cable USB OTG via puente UsbManager de Antigravity)."
+  }
+}

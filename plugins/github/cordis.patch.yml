@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-github-skills
+      name: '@local/antigravity-github'
+      config: {}
+    - id: antigravity-github-mcp-github
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: github
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-github/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

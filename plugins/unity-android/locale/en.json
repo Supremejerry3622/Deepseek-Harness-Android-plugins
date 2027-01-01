@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Unity Studio Android",
+    "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish."
+  }
+}

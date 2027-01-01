@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "artex-defense": {
+      "command": "/system/bin/sh",
+      "args": [
+        "-c",
+        "H=\"${HOME:-/data/user/0/com.agy/files}\"; exec /system/bin/sh \"$H/.gemini/config/plugins/artex-defense/mcp/bin/start-mcp.sh\" \"$@\"",
+        "start-mcp.sh"
+      ]
+    }
+  }
+}

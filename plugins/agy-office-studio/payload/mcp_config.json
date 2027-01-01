@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agy-office-studio": {
+      "command": "/system/bin/sh",
+      "args": [
+        "-c",
+        "H=\"${HOME:-/data/user/0/com.agy/files}\"; for d in \"$H/.gemini/config/plugins/agy-office-studio\" \"$H/.gemini/config/plugins\"/*; do [ -f \"$d/mcp/bin/agy-office-studio-mcp\" ] && exec /system/bin/sh \"$d/mcp/bin/start-mcp.sh\" \"$@\"; done; exit 1",
+        "start-mcp.sh"
+      ]
+    }
+  }
+}

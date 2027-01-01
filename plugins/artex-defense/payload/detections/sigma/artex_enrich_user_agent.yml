@@ -1,0 +1,14 @@
+title: ARTEX Asset Enrichment Probe User-Agent
+id: 34adfa15-1696-4322-afc0-f69988e9cc1e
+status: experimental
+tags:
+    - attack.reconnaissance
+    - attack.t1595
+    - attack.t1592
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent: 'artex-enrich/1.0'
+    condition: selection
+level: high

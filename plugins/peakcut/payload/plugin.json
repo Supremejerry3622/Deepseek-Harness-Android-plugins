@@ -1,0 +1,17 @@
+{
+  "name": "peakcut",
+  "displayName": "PeakCut Pro: Live & AI Clipper",
+  "version": "1.0.0",
+  "description": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Inicia el Dashboard Web de PeakCut Pro en 127.0.0.1:8765 y verifica el estado de la GPU Android y los modelos de voz en español",
+    "Monitorea en vivo un stream de Kick o Twitch haciendo clipping en caliente con seguimiento facial 9:16 y subtítulos hype en español",
+    "Recorta los mejores momentos virales de este video de YouTube a 9:16 con auto_face, prepáralos para Whop Content Rewards y expórtalos a mi Galería"
+  ],
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  },
+  "homepage": "https://github.com/haziqahmedqasmi/PeakCut",
+  "repository": "https://github.com/Yhoanes/antigravity-android-plugins"
+}

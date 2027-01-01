@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-craft-anything",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chrome DevTools",
+    "description": "Android ARM64 Chromium automation, DOM/network inspection, Core Web Vitals debugging, and a built-in interactive Live Browser MCP App panel (shared CDP session with real-time view & touch takeover)."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-agy-office-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AGY Video Studio 3D (Rust)",
+    "description": "Native Android ARM64 Rust MCP & CLI video/3D studio: Bare-Metal Blender 5.0 Headless (Cycles + OpenImageDenoise) + universal Agentic 3D Director skill for any custom 3D world, Rust 48kHz stereo music/SFX DSP, 16:9 YouTube & 9:16 TikToks via GPU h264_mediacodec, CapCut & Shizuku."
+  }
+}

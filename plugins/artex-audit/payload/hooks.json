@@ -1,0 +1,17 @@
+{
+  "artex-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/system/bin/sh ./mcp/bin/artex-guard-hook.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CLI-Anything Studio & Hub",
+    "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio."
+  }
+}

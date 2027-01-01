@@ -1,0 +1,17 @@
+{
+  "name": "agy-remotion",
+  "displayName": "Remotion Studio Android",
+  "version": "1.0.1",
+  "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Crea un video promocional SaaS o Keynote de 15s a 60 FPS con animaciones spring, tarjetas con brillo y contadores dinamicos usando Remotion",
+    "Genera un Reel 9:16 con tipografia cinetica sincronizada palabra por palabra (@remotion/captions) y exportalo en MP4 acelerado por GPU",
+    "Abre Remotion Studio en vivo en mi navegador Android para previsualizar y editar las escenas React fotograma a fotograma"
+  ],
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  },
+  "homepage": "https://www.remotion.dev",
+  "repository": "https://github.com/Yhoanes/antigravity-android-plugins"
+}

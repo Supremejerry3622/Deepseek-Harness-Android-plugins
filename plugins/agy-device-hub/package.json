@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-agy-device-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Centro portatil nativo en Rust ARM64 para diagnosticar y reparar PCs (Windows, macOS, Ubuntu por LAN, Tailscale o cable USB Tethering) y otros telefonos Android (por Depuracion Inalambrica Wi-Fi/Hotspot o cable USB OTG via puente UsbManager de Antigravity).",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

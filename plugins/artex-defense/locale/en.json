@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ARTEX Blue-Team Defense & Triage",
+    "description": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish)."
+  }
+}

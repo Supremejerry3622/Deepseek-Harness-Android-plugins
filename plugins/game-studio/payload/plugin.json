@@ -1,0 +1,16 @@
+{
+  "name": "game-studio",
+  "displayName": "Game Studio 2D/3D",
+  "version": "2.0.0",
+  "description": "16 herramientas MCP nativas en Rust ARM64 + GDExtension (C/C++/Rust) + Exportador Local de APK sin nube para Godot 4.7 Vulkan (120-144 FPS): shaders .gdshader y MultiMesh GPU Instancing (5,000+ unidades), Sprite Atlas multinucleo (PNG/WebP/TGA/DDS), optimizador 3D GLB + LODs, audio WAV 0-ms y Live Debugger 144 Hz con rish.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Crea un proyecto 3D en Godot 4.7 con GDExtension nativo ARM64 (NativeMobaCore), shader Vulkan y enjambre MultiMesh listo para exportar APK en local",
+    "Compila e instala mi juego de Godot 4 en un APK nativo ARM64 sin nube (godot_apk_build_deploy) y mide los 144 FPS reales y logs con rish",
+    "Empaqueta mis sprites (.png/.tga/.dds/.webp) en un Atlas 2D con mapas normales, optimiza modelos 3D .glb con LODs y elimina la latencia del audio"
+  ],
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  },
+  "repository": "https://github.com/Yhoanes/antigravity-android-plugins"
+}

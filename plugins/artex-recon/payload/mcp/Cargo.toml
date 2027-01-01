@@ -1,0 +1,17 @@
+[package]
+name = "artex-recon-mcp"
+version = "1.0.0"
+edition = "2021"
+authors = ["Antigravity Android ARM64 (ported from jiwoochris/artex-global, AGPL-3.0)"]
+description = "Native Android ARM64 Rust MCP Server for ARTEX API Recon, RBAC Route Mapping, Source API Inventory & Safe Asset Enrichment"
+
+[[bin]]
+name = "artex-recon-mcp"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

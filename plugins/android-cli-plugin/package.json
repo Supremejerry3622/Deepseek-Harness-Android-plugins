@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-android-cli-plugin",
+  "version": "1.0.16625374-android",
+  "private": true,
+  "type": "module",
+  "description": "Core tools and knowledge required to develop for Android.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.png",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-cli-anything-skills
+      name: '@local/antigravity-cli-anything'
+      config: {}
+    - id: antigravity-cli-anything-mcp-cli-anything
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: cli-anything
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-cli-anything/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

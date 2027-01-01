@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-artex-defense-skills
+      name: '@local/antigravity-artex-defense'
+      config: {}
+    - id: antigravity-artex-defense-mcp-artex-defense
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: artex-defense
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-artex-defense/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

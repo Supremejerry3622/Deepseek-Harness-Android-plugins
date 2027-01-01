@@ -1,0 +1,4 @@
+- insert:
+    - id: antigravity-science-skills
+      name: '@local/antigravity-science'
+      config: {}

@@ -1,0 +1,4 @@
+- insert:
+    - id: antigravity-android-cli-plugin-skills
+      name: '@local/antigravity-android-cli-plugin'
+      config: {}

@@ -1,0 +1,15 @@
+{
+  "name": "ARTEX detection coverage",
+  "versions": { "attack": "16", "navigator": "5.1.0", "layer": "4.5" },
+  "domain": "enterprise-attack",
+  "techniques": [
+    { "techniqueID": "T1595", "tactic": "reconnaissance", "score": 100, "comment": "ARTEX asset-enrichment probe (User-Agent artex-enrich/1.0) + velocity/fan-out correlations + Suricata SID 1000001/1000002." },
+    { "techniqueID": "T1592", "tactic": "reconnaissance", "score": 100, "comment": "ARTEX auto-enrichment DNS/HTTP <title> probe." },
+    { "techniqueID": "T1105", "tactic": "command-and-control", "score": 100, "comment": "ARTEX self-update egress (User-Agent artex-selfupdate)." },
+    { "techniqueID": "T1059", "tactic": "execution", "score": 100, "comment": "ARTEX platform-guard audit marker and block-burst correlation." },
+    { "techniqueID": "T1485", "tactic": "impact", "score": 65, "comment": "Destructive data commands (rm -rf, DROP DATABASE, FLUSHALL)." },
+    { "techniqueID": "T1561.002", "tactic": "impact", "score": 50, "comment": "Disk-structure wipe commands (mkfs, dd of=/dev/, shred)." },
+    { "techniqueID": "T1489", "tactic": "impact", "score": 50, "comment": "Service/availability stop commands (iptables -F, nft flush ruleset, killall -9)." },
+    { "techniqueID": "T1557", "tactic": "credential-access", "score": 50, "comment": "Embedded MITM recording proxy root CA (_ca/mitmproxy-ca-cert.pem) + loopback proxy env injection." }
+  ]
+}

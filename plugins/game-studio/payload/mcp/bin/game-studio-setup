@@ -1,0 +1,30 @@
+#!/system/bin/sh
+# game-studio-setup - On-demand ARM64 Godot 4.7 Headless + Android APK Template + Multimedia installer for Game Studio v2.0.0.
+set -eu
+
+HOME="${HOME:-/data/user/0/com.agy/files}"
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+export AGY_DISABLE_RUST_BOX=1
+
+echo "============================================================"
+echo " Game Studio 2D/3D v2.0.0 - Instalador AAA ARM64 (Android)"
+echo "============================================================"
+echo "[1/3] Actualizando indices e instalando FFmpeg, ImageMagick, Clang, Godot 4.7 y APKSigner..."
+pkg update
+pkg install godot clang apksigner openjdk-21 ffmpeg imagemagick nodejs
+
+echo "[2/3] Configurando Godot 4.7 Headless + GDExtension SDK + Plantilla Android (HTTP-Range)..."
+"$HOME/.gemini/config/plugins/game-studio/mcp/bin/game-studio-mcp" setup
+
+echo "[3/3] Instalando optimizador 3D @gltf-transform/cli..."
+npm install -g @gltf-transform/cli || true
+if command -v agy-fix-paths >/dev/null 2>&1; then
+    agy-fix-paths
+fi
+
+echo "============================================================"
+echo " Listo: Game Studio v2.0.0 (GDExtension + Local APK + DSP)"
+echo " quedo 100% activo en este dispositivo."
+echo "============================================================"

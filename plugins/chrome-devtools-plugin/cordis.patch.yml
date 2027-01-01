@@ -1,0 +1,24 @@
+- insert:
+    - id: antigravity-chrome-devtools-plugin-skills
+      name: '@local/antigravity-chrome-devtools-plugin'
+      config: {}
+    - id: antigravity-chrome-devtools-plugin-mcp-chrome-devtools
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: chrome-devtools
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-chrome-devtools-plugin/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false
+    - id: antigravity-chrome-devtools-plugin-mcp-live-browser
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: live-browser
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-chrome-devtools-plugin/package.json')), 'payload', 'mcp/bin/start-live-browser.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

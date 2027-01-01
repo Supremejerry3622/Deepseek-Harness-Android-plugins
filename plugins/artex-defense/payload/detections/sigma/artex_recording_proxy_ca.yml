@@ -1,0 +1,16 @@
+title: ARTEX Recording-Proxy MITM CA Certificate Artifact
+id: 3bac40a5-a780-4d1f-a7e8-5d0daa29ef47
+status: experimental
+tags:
+    - attack.credential-access
+    - attack.collection
+    - attack.t1557
+logsource:
+    category: file_event
+detection:
+    selection:
+        TargetFilename|contains|all:
+            - '_ca'
+            - 'mitmproxy-ca-cert.pem'
+    condition: selection
+level: medium

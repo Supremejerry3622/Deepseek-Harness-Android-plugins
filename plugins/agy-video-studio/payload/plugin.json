@@ -1,0 +1,15 @@
+{
+  "name": "agy-video-studio",
+  "displayName": "AGY Video Studio 3D (Rust)",
+  "version": "3.0.2",
+  "description": "Native Android ARM64 Rust MCP & CLI video/3D studio: Bare-Metal Blender 5.0 Headless (Cycles + OpenImageDenoise) + universal Agentic 3D Director skill for any custom 3D world, Rust 48kHz stereo music/SFX DSP, 16:9 YouTube & 9:16 TikToks via GPU h264_mediacodec, CapCut & Shizuku.",
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Crea un corto animado 3D desde cero en Blender con múltiples cámaras, luces y música cinematográfica",
+    "Diseña un comercial de producto o recorrido arquitectónico 3D en Blender 5.0 para Reels/YouTube",
+    "Edita mis clips en formato 9:16 con recorte de silencios, subtítulos y música con ducking"
+  ]
+}

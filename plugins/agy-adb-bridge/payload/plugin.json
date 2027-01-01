@@ -1,0 +1,15 @@
+{
+  "name": "agy-adb-bridge",
+  "displayName": "AGY ADB Bridge",
+  "version": "1.0.1",
+  "description": "Puente nativo en Rust ARM64 de permisos uid=2000(shell) sin Shizuku externo: emparejamiento ADB inalambrico con llave RSA persistente, modo local 127.0.0.1:5555 inmune a apagar el Wi-Fi, auto-descubrimiento mDNS 0% bateria y wrapper inteligente rish con fallback anti-bloqueo de 2s para MIUI/HyperOS.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Revisa el estado de AGY ADB Bridge y escanea puertos de Depuracion Inalambrica por mDNS",
+    "Vincula el puente ADB nativo con mi codigo de 6 digitos de Depuracion Inalambrica y activa 127.0.0.1:5555",
+    "Reconecta el puente ADB usando la llave RSA guardada o verifica que rish responde sin bloqueos"
+  ],
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  }
+}

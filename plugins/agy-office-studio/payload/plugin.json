@@ -1,0 +1,18 @@
+{
+  "name": "agy-office-studio",
+  "displayName": "AGY Office Studio (Rust ARM64)",
+  "version": "1.0.0",
+  "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Crea un trabajo académico completo en Word (.docx) con formato APA 7 (hoja Carta, márgenes 2,54 cm, Times New Roman 12 pt, tabla Formato 7, figura con Nota. y referencias con sangría francesa) y audítalo con docx_audit",
+    "Genera una planilla de Excel (.xlsx) con fórmulas reales (=SUM, =AVERAGE, =IF) para registro de notas docentes o presupuesto mensual con fila de totales y encabezados inmovilizados",
+    "Edita mi presentación universitaria (.pptx) respetando intacta la plantilla y el escudo institucional, actualizando textos e insertando una tabla APA blanca limpia",
+    "Audita este documento Word (.docx) contra normas APA 7 para verificar hoja Carta, márgenes, fuentes, interlineado y tablas, y corrige automáticamente cualquier desvío con docx_normalize"
+  ],
+  "author": {
+    "name": "Yhoanes / Antigravity Android ARM64"
+  },
+  "homepage": "https://yhoanes.github.io/antigravity-android/",
+  "repository": "https://github.com/Yhoanes/antigravity-android-plugins"
+}

@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-agy-adb-bridge-skills
+      name: '@local/antigravity-agy-adb-bridge'
+      config: {}
+    - id: antigravity-agy-adb-bridge-mcp-agy-adb-bridge
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: agy-adb-bridge
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-agy-adb-bridge/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

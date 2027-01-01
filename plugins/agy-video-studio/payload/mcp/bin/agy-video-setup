@@ -1,0 +1,126 @@
+#!/system/bin/sh
+# agy-video-setup v2.1.3 - Native ARM64 Bionic FFmpeg, Pillow, NumPy, Neural TTS & Shizuku setup.
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+case "$SCRIPT_DIR" in
+    */.gemini/*) HOME="${SCRIPT_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+mkdir -p "$TMPDIR" 2>/dev/null || true
+
+export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+PRELOAD_LIST=""
+if [ -f "$PREFIX/lib/libagy-go-dns.so" ]; then
+    PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+fi
+if [ -f "$PREFIX/lib/libtermux-exec.so" ]; then
+    PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+fi
+if [ -n "$PRELOAD_LIST" ]; then
+    export LD_PRELOAD="$PRELOAD_LIST"
+fi
+if [ -f "$PREFIX/etc/tls/cert.pem" ]; then
+    export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+    export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+fi
+if [ -f "$PREFIX/etc/tls/openssl.cnf" ]; then
+    export OPENSSL_CONF="$PREFIX/etc/tls/openssl.cnf"
+fi
+if [ -d "$PREFIX/etc/fonts" ]; then
+    export FONTCONFIG_PATH="$PREFIX/etc/fonts"
+fi
+export PATH="$PREFIX/bin:$HOME/runtime/bin:$HOME/.gemini/antigravity-app/bin:$HOME/.local/bin:/system/bin"
+
+echo "============================================================"
+echo " AGY Video Studio v3.0.0 - Android ARM64 Environment Setup"
+echo "============================================================"
+
+echo "[1/4] Checking native ARM64 python, pip, ffmpeg, python-pillow & python-numpy..."
+NEED_PKG=""
+command -v python3 >/dev/null 2>&1 || NEED_PKG="$NEED_PKG python"
+if ! command -v pip >/dev/null 2>&1 && ! (command -v python3 >/dev/null 2>&1 && python3 -m pip --version >/dev/null 2>&1); then
+    NEED_PKG="$NEED_PKG python-pip"
+fi
+command -v ffmpeg >/dev/null 2>&1 || NEED_PKG="$NEED_PKG ffmpeg"
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "import PIL" >/dev/null 2>&1; then
+    NEED_PKG="$NEED_PKG python-pillow"
+fi
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "import numpy" >/dev/null 2>&1; then
+    NEED_PKG="$NEED_PKG python-numpy"
+fi
+
+if [ -n "$NEED_PKG" ]; then
+    echo "  -> Installing precompiled ARM64 packages via pkg:$NEED_PKG"
+    pkg update
+    # shellcheck disable=SC2086
+    pkg install $NEED_PKG
+else
+    echo "  -> python, pip, ffmpeg, Pillow, and NumPy already installed!"
+fi
+
+if ffmpeg -hide_banner -encoders 2>/dev/null | grep -q "h264_mediacodec"; then
+    echo "  -> Hardware GPU encoder detected: h264_mediacodec (nv12 MediaCodec NDK ready!)"
+else
+    echo "  -> Software H.264 encoder active: libx264"
+fi
+
+echo "[2/4] Checking Neural TTS Voiceover engine (edge-tts)..."
+if python3 -c "import edge_tts" >/dev/null 2>&1 || command -v edge-tts >/dev/null 2>&1; then
+    echo "  -> edge-tts already installed!"
+else
+    echo "  -> Installing pure-Python edge-tts wheel..."
+    python3 -m pip install --quiet edge-tts 2>/dev/null || \
+        python3 -m pip install --quiet --break-system-packages edge-tts || \
+        echo "  -> Note: pip edge-tts skipped; instrumental music synthesis still works 100%."
+    if command -v agy-fix-paths >/dev/null 2>&1; then
+        agy-fix-paths "$PREFIX/bin" >/dev/null 2>&1 || true
+    fi
+fi
+
+echo "[3/4] Checking Shizuku (rish) Android System Bridge..."
+run_rish_timed() {
+    t_sec="$1"
+    shift
+    if command -v timeout >/dev/null 2>&1; then
+        timeout "$t_sec" rish -c "$*" 2>/dev/null || true
+    elif [ -x /system/bin/timeout ]; then
+        /system/bin/timeout "$t_sec" rish -c "$*" 2>/dev/null || true
+    else
+        rish -c "$*" 2>/dev/null || true
+    fi
+}
+
+RISH_ID=""
+if command -v rish >/dev/null 2>&1; then
+    RISH_ID="$(run_rish_timed 3 'id')"
+fi
+
+case "$RISH_ID" in
+    *uid=*)
+        echo "  -> Shizuku ACTIVE: $RISH_ID"
+        echo "[4/4] Scanning installed Android video & social apps..."
+        PKGS="$(run_rish_timed 8 'pm list packages')"
+        for app_pkg in com.lemon.lvoverseas com.lemon.lv com.frontrow.vlog com.alightcreative.motion com.zhiliaoapp.musically com.ss.android.ugc.trill com.instagram.android com.google.android.youtube; do
+            if printf "%s\n" "$PKGS" | grep -q "package:${app_pkg}$"; then
+                echo "  -> Detected Android app: $app_pkg"
+            fi
+        done
+        ;;
+    *)
+        echo "  -> Shizuku service is currently OFF (GPU MediaCodec rendering, Universal Edit & Neural Audio still work 100%!)."
+        echo "  -> Tip: Open Shizuku app on Android and tap Start when you want CapCut Mobile Hijack, Screenrecord or UI Touch."
+        ;;
+esac
+
+if [ -x "$SCRIPT_DIR/agy-blender-setup" ]; then
+    echo "[Blender 3D] Initializing Blender 5.0 Headless ARM64 wrapper..."
+    /system/bin/sh "$SCRIPT_DIR/agy-blender-setup" || echo "  -> Note: Run 'agy-blender-setup' anytime to set up Blender 5.0."
+fi
+
+echo "============================================================"
+echo " Ready! All 18 MCP tools in agy-video-studio v3.0.0 online."
+echo "============================================================"

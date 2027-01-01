@@ -1,0 +1,7 @@
+{
+  "description": "Curated collection of agent skills for science tasks.",
+  "displayName": "Science",
+  "logo": "assets/logo.svg",
+  "name": "science",
+  "version": "1.3.2-android"
+}

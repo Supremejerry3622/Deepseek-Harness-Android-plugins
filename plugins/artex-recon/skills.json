@@ -1,0 +1,22 @@
+[
+  {
+    "name": "artex-api-recon",
+    "description": "Non-destructive static & runtime API endpoint, SPA route-map, RBAC permission-tree, and shadow-API discovery workflow ported from artex-global/skills/api-recon for Android ARM64.",
+    "content": "# ARTEX API & SPA Surface Recon (`artex-api-recon`)\n\nPorted from [`jiwoochris/artex-global/skills/api-recon`](https://github.com/jiwoochris/artex-global/tree/main/skills/api-recon) and adapted to Antigravity Android ARM64.\n\n## Mandatory Execution Order\n\n1. **Source Code Available? Run `artex_source_api_scan` First:**\n   - Scans Next.js App Router (`app/api/**/route.ts`), Express/Fastify, FastAPI/Flask, Go, and Spring routes in milliseconds, flagging files missing auth middleware references and syncing every endpoint to `artex.db`.\n2. **Compiled Web Build or Authorized URL? Run `artex_harvest_static`:**\n   - Never `read_file` or `grep` minified `index-*.js` bundles (>100 KB) into context.\n   - Call `artex_harvest_static` (`target: \"http://127.0.0.1:3000\"` or local `dist/`/`out/`), which recursively expands webpack (`__webpack_require__.u`) and Vite (`__vite__mapDeps`) chunk manifests, writes `api_static.txt` + `routes.txt`, and populates the ARTEX Asset Graph.\n3. **RBAC & Route Map Reconstruction (`artex_route_perm_map`):**\n   - Call `artex_route_perm_map` on the harvested `js/` folder to extract `route_map.json` and `role_permissions_stub.json` so hidden admin/module routes gated only on the client side can be inventoried without credentials.\n4. **Header & TLS Posture (`artex_enrich_target`) + Shadow API Diff (`artex_openapi_diff`):**\n   - Run `artex_enrich_target` to inspect `CSP`, `HSTS`, `X-Frame-Options`, `CORS`, and server banners.\n   - If the project has an `openapi.json` / `swagger.json`, run `artex_openapi_diff` to uncover undocumented shadow endpoints.",
+    "path": "payload/skills/artex-api-recon/SKILL.md",
+    "resourceBase": {
+      "kind": "directory",
+      "path": "payload/skills/artex-api-recon"
+    }
+  },
+  {
+    "name": "artex-surface-sync",
+    "description": "Attack-surface inventory and external asset-list synchronization into ARTEX's SQLite Asset Graph (ported from artex-global/skills/scopesentry).",
+    "content": "# ARTEX Surface Sync (`artex-surface-sync`)\n\nSynchronizes authorized domain, subdomain, service, and endpoint inventories (from local project configs, OpenAPI specs, ScopeSentry JSON exports, or DNS/HTTP checks) into `~/.gemini/artex/artex.db`:\n\n1. Register the authorized scope boundary with `artex_scope_configure` (`action: \"upsert_company\"`).\n2. Ingest root domains, services, and endpoints via `artex_asset_upsert` (`root_domain` -> `subdomain` -> `service` -> `endpoint`), `artex_harvest_static`, or `artex_source_api_scan`.\n3. Enrich live local/authorized services via `artex_enrich_target` and query uninspected surface via `artex_asset_dsl_search` (`status=200`, `type=endpoint`).",
+    "path": "payload/skills/artex-surface-sync/SKILL.md",
+    "resourceBase": {
+      "kind": "directory",
+      "path": "payload/skills/artex-surface-sync"
+    }
+  }
+]

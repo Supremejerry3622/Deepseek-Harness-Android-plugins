@@ -1,0 +1,12 @@
+{
+  "name": "github",
+  "displayName": "GitHub",
+  "version": "2.1.2-android",
+  "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + Bionic Git/GH OAuth bridge \u2014 100% local on Android without Docker.",
+  "author": {
+    "name": "GitHub / Antigravity Android ARM64"
+  },
+  "repository": "https://github.com/github/github-mcp-server",
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,17 @@
+[package]
+name = "agy-device-hub-mcp"
+version = "1.0.0"
+edition = "2021"
+description = "Native Android ARM64 Cross-Device Diagnostic & Rescue Hub MCP Server and CLI (SSH/PowerShell/Bash PCs, USB Tethering, Remote Android ADB, and APK USB OTG Bridge)"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

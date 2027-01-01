@@ -1,0 +1,27 @@
+{
+  "name": "@local/antigravity-chrome-devtools-plugin",
+  "version": "2.0.0-android",
+  "private": true,
+  "type": "module",
+  "description": "Android ARM64 Chromium automation, DOM/network inspection, Core Web Vitals debugging, and a built-in interactive Live Browser MCP App panel (shared CDP session with real-time view & touch takeover).",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

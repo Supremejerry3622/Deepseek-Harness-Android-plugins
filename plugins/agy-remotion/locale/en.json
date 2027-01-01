@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remotion Studio Android",
+    "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS."
+  }
+}

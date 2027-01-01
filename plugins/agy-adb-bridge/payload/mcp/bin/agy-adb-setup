@@ -1,0 +1,58 @@
+#!/system/bin/sh
+# agy-adb-setup - Installs native ARM64 android-tools (adb) and configures $PREFIX/bin wrappers for AGY ADB Bridge.
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
+PLUGIN_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)"
+case "$PLUGIN_DIR" in
+    */.gemini/*) HOME="${PLUGIN_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+
+export HOME PREFIX
+export ANDROID_USER_HOME="$HOME/.android"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+
+/system/bin/mkdir -p "$TMPDIR" "$ANDROID_USER_HOME" "$PREFIX/bin"
+/system/bin/chmod 700 "$ANDROID_USER_HOME" 2>/dev/null || true
+/system/bin/chmod 0755 "$SCRIPT_DIR/agy-adb-mcp" "$SCRIPT_DIR/start-mcp.sh" "$PLUGIN_DIR/install-plugin.sh" 2>/dev/null || true
+
+[ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+
+if [ -f "$PREFIX/lib/libandroid-support.so" ]; then
+    export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    PRELOAD_LIST=""
+    [ -f "$PREFIX/lib/libagy-go-dns.so" ] && PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+    [ -f "$PREFIX/lib/libtermux-exec.so" ] && PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+    [ -n "$PRELOAD_LIST" ] && export LD_PRELOAD="$PRELOAD_LIST"
+    export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+else
+    unset LD_PRELOAD 2>/dev/null || true
+    unset LD_LIBRARY_PATH 2>/dev/null || true
+    export PATH="/system/bin:$HOME/runtime/bin:$PREFIX/bin"
+fi
+
+echo "============================================================"
+echo " AGY ADB Bridge v1.0.1 - Setup Nativo ARM64 (Android)"
+echo "============================================================"
+
+echo "[1/3] Configurando wrappers seguros en \$PREFIX/bin (sin tocar runtime/bin)..."
+/system/bin/sh "$PLUGIN_DIR/install-plugin.sh" >/dev/null
+
+if [ ! -x "$PREFIX/bin/adb" ]; then
+    echo "[2/3] Instalando android-tools (adb ARM64 nativo)..."
+    "$SCRIPT_DIR/agy-adb-mcp" cli setup
+else
+    echo "[2/3] android-tools ya instalado: $PREFIX/bin/adb"
+fi
+
+echo "[3/3] Estado actual del puente:"
+"$SCRIPT_DIR/agy-adb-mcp" cli status
+
+echo "============================================================"
+echo " Listo. Para vincular por unica vez:"
+echo "   1) Ajustes -> Opciones de desarrollador -> Depuracion inalambrica"
+echo "   2) Vincular dispositivo con codigo de vinculacion (6 digitos)"
+echo "   3) Ejecuta: agy-adb pair <codigo-6-digitos>"
+echo "============================================================"

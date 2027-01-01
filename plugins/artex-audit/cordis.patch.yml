@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-artex-audit-skills
+      name: '@local/antigravity-artex-audit'
+      config: {}
+    - id: antigravity-artex-audit-mcp-artex-audit
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: artex-audit
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-artex-audit/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

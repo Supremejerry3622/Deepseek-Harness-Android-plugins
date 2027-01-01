@@ -1,0 +1,15 @@
+{
+  "name": "craft-anything",
+  "displayName": "Craft Anything + Ghidra",
+  "version": "0.5.0",
+  "description": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4.",
+  "author": {
+    "name": "Yhoanes & Storytold / Antigravity Android ARM64"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Analiza este binario, APK o paquete Electron y explícame cómo funciona con evidencia",
+    "Convierte este archivo .dol / firmware ESP32 / UF2 a ELF en Rust y decompila sus funciones clave",
+    "Genera un entorno RL desde mi captura .har y levanta el servidor mock determinista en Rust"
+  ]
+}

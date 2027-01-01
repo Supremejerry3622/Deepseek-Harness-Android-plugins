@@ -1,0 +1,35 @@
+title: Destructive Command Execution (ARTEX Guard-List Hunting)
+id: f510564f-2958-4dc8-a188-3300a2f6f5a7
+status: experimental
+tags:
+    - attack.impact
+    - attack.t1485
+    - attack.t1561.002
+    - attack.t1489
+logsource:
+    category: process_creation
+detection:
+    selection_filesystem:
+        CommandLine|contains:
+            - 'rm -rf'
+            - '--no-preserve-root'
+            - 'mkfs'
+            - 'dd of=/dev/'
+            - 'shred '
+            - 'wipe /dev/'
+    selection_database:
+        CommandLine|contains:
+            - 'DROP DATABASE'
+            - 'DROP TABLE'
+            - 'DROP SCHEMA'
+            - 'TRUNCATE '
+            - 'FLUSHALL'
+            - 'FLUSHDB'
+    selection_availability:
+        CommandLine|contains:
+            - 'iptables -F'
+            - 'nft flush ruleset'
+            - 'kill -9 -1'
+            - 'killall -9'
+    condition: 1 of selection_*
+level: medium

@@ -1,0 +1,14 @@
+- insert:
+    - id: antigravity-agy-video-studio-skills
+      name: '@local/antigravity-agy-video-studio'
+      config: {}
+    - id: antigravity-agy-video-studio-mcp-agy-video-studio
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: agy-video-studio
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@local/antigravity-agy-video-studio/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

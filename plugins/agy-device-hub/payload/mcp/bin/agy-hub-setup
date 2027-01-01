@@ -1,0 +1,54 @@
+#!/system/bin/sh
+# agy-hub-setup - Installs native ARM64 openssh & android-tools, generates rescue Ed25519 key, and installs $PREFIX/bin wrappers.
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
+PLUGIN_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)"
+case "$PLUGIN_DIR" in
+    */.gemini/*) HOME="${PLUGIN_DIR%%/.gemini/*}" ;;
+    *) HOME="${HOME:-/data/user/0/com.agy/files}" ;;
+esac
+PREFIX="${PREFIX:-$HOME/usr}"
+
+export HOME PREFIX
+export ANDROID_USER_HOME="$HOME/.android"
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+
+/system/bin/mkdir -p "$TMPDIR" "$TMPDIR/agy-hub-mux" "$TMPDIR/agy-hub-captures" "$ANDROID_USER_HOME" "$HOME/.ssh" "$PREFIX/bin"
+/system/bin/chmod 700 "$ANDROID_USER_HOME" "$HOME/.ssh" "$TMPDIR/agy-hub-mux" 2>/dev/null || true
+/system/bin/chmod 0755 "$SCRIPT_DIR/agy-device-hub-mcp" "$SCRIPT_DIR/start-mcp.sh" "$PLUGIN_DIR/install-plugin.sh" 2>/dev/null || true
+
+[ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+
+if [ -f "$PREFIX/lib/libandroid-support.so" ]; then
+    export LD_LIBRARY_PATH="$PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    PRELOAD_LIST=""
+    [ -f "$PREFIX/lib/libagy-go-dns.so" ] && PRELOAD_LIST="$PREFIX/lib/libagy-go-dns.so"
+    [ -f "$PREFIX/lib/libtermux-exec.so" ] && PRELOAD_LIST="${PRELOAD_LIST:+$PRELOAD_LIST:}$PREFIX/lib/libtermux-exec.so"
+    [ -n "$PRELOAD_LIST" ] && export LD_PRELOAD="$PRELOAD_LIST"
+    export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+else
+    unset LD_PRELOAD 2>/dev/null || true
+    unset LD_LIBRARY_PATH 2>/dev/null || true
+    export PATH="/system/bin:$HOME/runtime/bin:$PREFIX/bin"
+fi
+
+echo "============================================================"
+echo " AGY Device Hub v1.0.0 - Setup Nativo ARM64 (Android)"
+echo "============================================================"
+
+echo "[1/3] Configurando wrappers seguros en \$PREFIX/bin (sin tocar runtime/bin)..."
+/system/bin/sh "$PLUGIN_DIR/install-plugin.sh" >/dev/null
+
+echo "[2/3] Verificando openssh, android-tools y llave Ed25519..."
+"$SCRIPT_DIR/agy-device-hub-mcp" cli setup
+
+echo "[3/3] Estado actual del hub:"
+"$SCRIPT_DIR/agy-device-hub-mcp" cli status
+
+echo "============================================================"
+echo " Listo. Comandos rapidos:"
+echo "   agy-hub discover                # Escanea USB Tethering, LAN mDNS, Tailscale y USB OTG"
+echo "   agy-hub bootstrap windows       # Comando de 1 linea para vincular una PC Windows"
+echo "   agy-hub otg list                # Lista dispositivos conectados por cable USB OTG"
+echo "============================================================"
