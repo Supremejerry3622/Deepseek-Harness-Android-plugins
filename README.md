@@ -10,14 +10,14 @@ Each plugin ships as a DSH bundle that:
 
 **17 ported plugins · 78 skills · 16 MCP servers**
 
-Every plugin in the market index is tagged by origin, so you can tell my plugins apart from the ported ones at a glance:
+Plugins in the market index are tagged by origin:
 
 | Category / label | Meaning | Author |
 | :--- | :--- | :--- |
 | **Ported from Antigravity** (`ported`) | Converted from Yhoanes' Antigravity Android catalog | Yhoanes (original) · ported by Supremejerry3622 |
-| **Original — by Supremejerry3622** (`original`) | Written/maintained by me | Supremejerry3622 |
+| **Original — by Supremejerry3622** (`original`) | Written and maintained by Supremejerry3622 | Supremejerry3622 |
 
-In **Plugins → Discover** these show up as category pills, filter labels, and tags on each card.
+In **Plugins → Discover**, these appear as category pills, filter labels and tags on each card.
 
 ---
 
@@ -127,27 +127,11 @@ So the same bundle works wherever it is installed.
 
 ---
 
-## Adding your own (original) plugin
+## Adding a plugin
 
-New plugins you write yourself are classified as **original** automatically — no edits to the generator needed. Just create `plugins/<slug>/` as a normal DSH bundle, then satisfy **at least one** of:
+Original plugins are tagged automatically. Create `plugins/<slug>/` as a normal DSH bundle and either name the package `@supremejerry3622/<slug>` or set `"author": "Supremejerry3622"` in `package.json`. A `"metadata": { "origin": "original" }` field works too if you want to keep the package name. Anything else is treated as ported from Antigravity.
 
-- `package.json` → `"name": "@supremejerry3622/<slug>"` (recommended for your own plugins), **or**
-- `package.json` → `"author": "Supremejerry3622"`, **or**
-- `package.json` → `"metadata": { "origin": "original" }`
-
-Anything without those markers is treated as **ported** from Yhoanes. After adding the plugin:
-
-```sh
-git add plugins/<slug>
-git commit -m "Add <slug> plugin"
-node ../review/gen-index.mjs "$(git rev-parse HEAD)"
-git add index.json && git commit -m "Update market index"
-git push origin main
-```
-
-The generator preserves the curated order for ported plugins, appends original plugins alphabetically, sets `author`, `metadata.category` and `metadata.labels`, and writes the index that Discover reads.
-
-> Tip: ported bundles use the `@local/antigravity-<name>` package prefix. Using `@supremejerry3622/<slug>` for your own plugins keeps their package names globally unique too.
+Then commit the plugin and regenerate `index.json` with the index generator (review/gen-index.mjs) pointing at the new commit, commit the updated index, and push. The generator keeps ported plugins in their curated order, appends new original plugins alphabetically, and fills in `author`, `metadata.category` and `metadata.labels` for the market index. Ported bundles use the `@local/antigravity-<name>` prefix; `@supremejerry3622/<slug>` keeps new package names unique.
 
 ---
 
