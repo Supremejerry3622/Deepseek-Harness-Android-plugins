@@ -1,0 +1,37 @@
+#!/system/bin/sh
+# bloodshot-setup — Checks the Bloodshot CLI availability on this device.
+# The standalone CLI is published for macOS arm64 and Linux x86_64; on other
+# platforms this prints the options (standalone binary, checkout launcher, or
+# building from source with the Blood linux-arm64 toolchain).
+set -eu
+
+PREFIX="${PREFIX:-$HOME/usr}"
+echo "Bloodshot plugin setup"
+echo "  platform : $(uname -s 2>/dev/null || echo unknown) $(uname -m 2>/dev/null || echo unknown)"
+echo "  PREFIX   : $PREFIX"
+
+found=""
+for cand in "${BLOODSHOT_BIN:-}" "$PREFIX/bin/bloodshot" "$HOME/.local/bin/bloodshot" "$(command -v bloodshot 2>/dev/null || true)"; do
+    if [ -n "$cand" ] && [ -x "$cand" ]; then found="$cand"; break; fi
+done
+
+if [ -n "$found" ]; then
+    echo "  CLI      : $found"
+    "$found" --version 2>/dev/null || true
+    exit 0
+fi
+
+echo "  CLI      : not found"
+cat <<'EOF'
+
+Install options:
+  1. macOS arm64 / Linux x86_64 (published standalone):
+       curl -fsSL https://anoma.ly/release/bloodshot/cli/stable/install | sh
+  2. Point at an existing binary:
+       export BLOODSHOT_BIN=/path/to/bloodshot
+  3. Build from a source checkout (Linux arm64 is a supported Blood target):
+       git clone https://github.com/anomalyco/bloodshot.git
+       cd bloodshot && ./scripts/bloodshot setup
+     then set BLOODSHOT_PROJECT=/path/to/bloodshot (the MCP server finds
+     scripts/bloodshot automatically when run from inside the checkout).
+EOF

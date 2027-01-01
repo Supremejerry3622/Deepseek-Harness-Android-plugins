@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "bloodshot": {
+      "command": "/system/bin/sh",
+      "args": [
+        "-c",
+        "H=\"${HOME:-/data/user/0/com.dsh/files}\"; exec /system/bin/sh \"$H/.gemini/config/plugins/bloodshot/mcp/bin/start-mcp.sh\" \"$@\"",
+        "start-mcp.sh"
+      ]
+    }
+  }
+}

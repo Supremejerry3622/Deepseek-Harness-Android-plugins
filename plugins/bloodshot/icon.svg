@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#0B0D14"/>
+  <rect x="34" y="34" width="444" height="444" rx="98" stroke="url(#bs_rim)" stroke-width="10"/>
+  <!-- Film reel / shutter ring -->
+  <circle cx="256" cy="256" r="138" stroke="#7F1D1D" stroke-width="14"/>
+  <circle cx="256" cy="256" r="64" fill="url(#bs_core)" stroke="#FECACA" stroke-width="6"/>
+  <!-- Blood drop in the core -->
+  <path d="M256 206c18 24 34 44 34 64a34 34 0 0 1-68 0c0-20 16-40 34-64Z" fill="#F8FAFC"/>
+  <!-- Reel spokes -->
+  <path d="M256 118V176M256 336V394M118 256H176M336 256H394M158 158l41 41M313 313l41 41M354 158l-41 41M199 313l-41 41" stroke="url(#bs_rim)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Play triangle overlay -->
+  <path d="M244 242l30 14-30 14Z" fill="#7F1D1D"/>
+  <defs>
+    <linearGradient id="bs_rim" x1="34" y1="34" x2="478" y2="478" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EF4444"/>
+      <stop offset="0.55" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="bs_core" x1="206" y1="206" x2="306" y2="306" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DC2626"/>
+      <stop offset="1" stop-color="#7F1D1D"/>
+    </linearGradient>
+  </defs>
+</svg>

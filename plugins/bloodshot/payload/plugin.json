@@ -1,0 +1,17 @@
+{
+  "name": "bloodshot",
+  "displayName": "Bloodshot Film Studio",
+  "version": "1.0.0",
+  "description": "Official Bloodshot skill and references plus a Node MCP server (10 tools) for the code-first film studio written in Blood: search the API catalog, verify and lint films, render stills and movies, run QA, and read the bundled docs/examples offline.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Write a short Bloodshot film in Blood and verify it on the CPU until it is CLEAN",
+    "Search the Bloodshot catalog for a soft-edged light and render a still to check the look",
+    "Read the bundled Bloodshot references for camera, lighting and rendering before writing a shot"
+  ],
+  "author": {
+    "name": "Supremejerry3622"
+  },
+  "homepage": "https://github.com/anomalyco/bloodshot",
+  "repository": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins"
+}

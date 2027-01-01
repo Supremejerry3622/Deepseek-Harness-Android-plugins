@@ -1,0 +1,14 @@
+- insert:
+    - id: supremejerry3622-bloodshot-skills
+      name: '@supremejerry3622/bloodshot'
+      config: {}
+    - id: supremejerry3622-bloodshot-mcp-bloodshot
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: bloodshot
+        transport: stdio
+        command: /system/bin/sh
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@supremejerry3622/bloodshot/package.json')), 'payload', 'mcp/bin/start-mcp.sh')"
+        toolLoading: on-demand
+        failOnStartupError: false

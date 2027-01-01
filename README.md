@@ -8,7 +8,7 @@ Each plugin ships as a DSH bundle that:
 - starts the plugin's native ARM64 MCP server(s) through `@deepseek-ai/dsh-mcp-client` with `toolLoading: on-demand`, so hundreds of tools stay out of the prompt until needed,
 - carries its own payload (`payload/`), icon, title/description, and README, so the bundle is self-contained and portable.
 
-**17 ported plugins · 78 skills · 16 MCP servers**
+**17 ported plugins · 1 original plugin · 79 skills · 17 MCP servers**
 
 Plugins in the market index are tagged by origin:
 
@@ -73,6 +73,7 @@ Restart DSH after installing (the profile applies new bundles at startup unless 
 | 15 | **Science** | `1.3.2-android` | 48 | — | 48 official Science skills (AlphaFold, PubMed, ChEMBL, RDKit, genomics…) |
 | 16 | **AGY ADB Bridge** | `1.0.1` | 1 | `agy-adb-bridge` | 7 Rust MCP tools, persistent `uid=2000(shell)` ADB bridge without Shizuku |
 | 17 | **AGY Office Studio** | `1.0.0` | 1 | `agy-office-studio` | 12 Rust MCP tools, native Word/Excel/PowerPoint/PDF with APA 7 & academic templates |
+| 18 | **Bloodshot Film Studio** (original) | `1.0.0` | 1 | `bloodshot` | Official Bloodshot skill + 10 Node MCP tools for the Blood-language film studio: catalog, verify, stills, render, QA, bundled docs |
 
 ---
 
@@ -94,6 +95,7 @@ The MCP servers start immediately after install. Heavy runtimes stay optional, e
 | AGY Device Hub | `agy-hub-setup` |
 | AGY ADB Bridge | `agy-adb setup && agy-adb pair <6-digits>` |
 | AGY Office Studio | none (works fully offline) |
+| Bloodshot Film Studio | `bloodshot-setup` (references work offline; CLI is macOS arm64 / Linux x86_64, or build from source) |
 
 ---
 

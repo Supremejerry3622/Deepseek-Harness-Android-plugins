@@ -1,0 +1,40 @@
+#!/system/bin/sh
+# start-mcp.sh — Bionic-safe stdio launcher for the Bloodshot plugin (Node MCP server).
+# Resolves Node from the DSH/Termux runtime, then execs payload/mcp/server.mjs.
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(/system/bin/dirname -- "$0")" && pwd)"
+PLUGIN_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/../.." && pwd)"
+
+if [ -z "${HOME:-}" ]; then
+    case "$PLUGIN_DIR" in
+        */.gemini/*) HOME="${PLUGIN_DIR%%/.gemini/*}" ;;
+        *) HOME="/data/user/0/com.dsh/files" ;;
+    esac
+fi
+PREFIX="${PREFIX:-$HOME/usr}"
+export HOME PREFIX
+export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
+/system/bin/mkdir -p "$TMPDIR" 2>/dev/null || true
+
+[ -f "$PREFIX/etc/tls/cert.pem" ] && export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem" && export CURL_CA_BUNDLE="$PREFIX/etc/tls/cert.pem"
+
+if [ -f "$PREFIX/lib/libandroid-support.so" ]; then
+    export PATH="$PREFIX/bin:$HOME/runtime/bin:/system/bin"
+else
+    export PATH="/system/bin:$HOME/runtime/bin:$PREFIX/bin"
+fi
+
+NODE_BIN=""
+for cand in "$PREFIX/bin/node" "$HOME/runtime/bin/node" /data/user/0/com.dsh/files/usr/bin/node; do
+    if [ -x "$cand" ]; then NODE_BIN="$cand"; break; fi
+done
+if [ -z "$NODE_BIN" ]; then
+    NODE_BIN="$(command -v node 2>/dev/null || true)"
+fi
+if [ -z "$NODE_BIN" ]; then
+    echo "bloodshot: Node.js not found; install nodejs or set NODE_BIN" >&2
+    exit 127
+fi
+
+exec "$NODE_BIN" "$PLUGIN_DIR/mcp/server.mjs" "$@"

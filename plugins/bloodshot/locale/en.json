@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Bloodshot Film Studio",
+    "description": "Official Bloodshot skill and references plus a Node MCP server (10 tools) for the code-first film studio written in Blood: search the API catalog, verify and lint films, render stills and movies, run QA, and read the bundled docs/examples offline."
+  }
+}

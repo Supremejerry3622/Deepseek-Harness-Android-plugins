@@ -1,0 +1,28 @@
+{
+  "name": "@supremejerry3622/bloodshot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "author": "Supremejerry3622",
+  "description": "Bloodshot film studio for DeepSeek Harness: official Bloodshot skill and references, bundled docs/examples, and a Node MCP server (10 tools) that drives the Bloodshot CLI for catalog, verify, stills, render and QA.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills.json",
+    "icon.svg",
+    "README.md",
+    "payload"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
