@@ -64,11 +64,11 @@
       "versions": [
         {
           "version": "3.0.2",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/agy-video-studio"
           }
         }
@@ -105,11 +105,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/peakcut"
           }
         }
@@ -146,11 +146,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/agy-device-hub"
           }
         }
@@ -187,11 +187,11 @@
       "versions": [
         {
           "version": "1.0.1",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/agy-remotion"
           }
         }
@@ -228,11 +228,11 @@
       "versions": [
         {
           "version": "0.5.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/craft-anything"
           }
         }
@@ -269,11 +269,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/cli-anything"
           }
         }
@@ -310,11 +310,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/artex-audit"
           }
         }
@@ -351,11 +351,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/artex-recon"
           }
         }
@@ -392,11 +392,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/artex-defense"
           }
         }
@@ -433,11 +433,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/unity-android"
           }
         }
@@ -474,11 +474,11 @@
       "versions": [
         {
           "version": "2.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/game-studio"
           }
         }
@@ -515,11 +515,11 @@
       "versions": [
         {
           "version": "2.1.2-android",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/github"
           }
         }
@@ -556,11 +556,11 @@
       "versions": [
         {
           "version": "2.0.0-android",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/chrome-devtools-plugin"
           }
         }
@@ -597,11 +597,11 @@
       "versions": [
         {
           "version": "1.0.16625374-android",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/android-cli-plugin"
           }
         }
@@ -638,11 +638,11 @@
       "versions": [
         {
           "version": "1.3.2-android",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/science"
           }
         }
@@ -679,11 +679,11 @@
       "versions": [
         {
           "version": "1.0.1",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/agy-adb-bridge"
           }
         }
@@ -720,12 +720,51 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798832305,
+          "publishTimestamp": 1798834957,
           "source": {
             "type": "git",
             "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
-            "commit": "91a4e1a698de20cbdf528490ad5e6676cf2c7af9",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
             "path": "plugins/agy-office-studio"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@supremejerry3622/bloodshot",
+      "title": {
+        "en": "Bloodshot Film Studio"
+      },
+      "description": {
+        "en": "Official Bloodshot skill and references plus a Node MCP server (10 tools) for the code-first film studio written in Blood: search the API catalog, verify and lint films, render stills and movies, run QA, and read the bundled docs/examples offline."
+      },
+      "icon": "https://raw.githubusercontent.com/Supremejerry3622/Deepseek-Harness-Android-plugins/main/plugins/bloodshot/icon.svg",
+      "author": "Supremejerry3622",
+      "homepage": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
+      "repository": {
+        "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
+        "directory": "plugins/bloodshot"
+      },
+      "metadata": {
+        "category": "original",
+        "keywords": [
+          "android",
+          "arm64",
+          "mcp"
+        ],
+        "labels": [
+          "original"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798834957,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Supremejerry3622/Deepseek-Harness-Android-plugins",
+            "commit": "72e1b1c96e18a4442594a3604a4194db673f2ad3",
+            "path": "plugins/bloodshot"
           }
         }
       ]
