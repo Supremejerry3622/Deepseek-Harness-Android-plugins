@@ -17,6 +17,15 @@ export HOME PREFIX
 export TMPDIR="${TMPDIR:-$PREFIX/tmp}"
 /system/bin/mkdir -p "$TMPDIR" 2>/dev/null || true
 
+# Android on-device Bloodshot runtime: point the MCP server at the checkout
+# and the isolated-glibc launcher unless the caller chose its own.
+if [ -z "${BLOODSHOT_PROJECT:-}" ] && [ -d "$HOME/bloodshot-work/bs" ]; then
+    export BLOODSHOT_PROJECT="$HOME/bloodshot-work/bs"
+fi
+if [ -z "${BLOODSHOT_BIN:-}" ] && [ -x "$PREFIX/bin/bloodshot-cli" ]; then
+    export BLOODSHOT_BIN="$PREFIX/bin/bloodshot-cli"
+fi
+
 # Self-heal CLI wrappers in $PREFIX/bin (never touch $HOME/runtime/bin).
 /system/bin/mkdir -p "$PREFIX/bin" 2>/dev/null || true
 BLOODSHOT_CLI="$PLUGIN_DIR/mcp/bin/bloodshot"

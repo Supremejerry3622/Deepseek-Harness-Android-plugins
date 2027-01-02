@@ -63,7 +63,7 @@ The MCP server resolves the CLI in this order:
 3. `~/.local/bin/bloodshot` and `$PREFIX/bin/bloodshot`,
 4. `scripts/bloodshot` in the current directory or `BLOODSHOT_PROJECT` (a source checkout).
 
-On Android ARM64 the published binaries do not run directly; use `bloodshot_reference` offline, or build from source with the Blood `linux-arm64` toolchain (a Linux x86_64 host or proot/glibc also works). `bloodshot-setup` prints the current detection result and options.
+On Android ARM64 the plugin uses an on-device `bloodshot-cli` launcher (isolated glibc runtime + Blood ARM64 compiler) when installed, so `verify`, `build`, `still` and `render` run directly on the device. Without it, `bloodshot_reference` still works offline. `bloodshot-setup` prints the current detection result and options.
 
 ---
 

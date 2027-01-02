@@ -110,20 +110,27 @@ function resolveCli(projectHint) {
     return { kind: 'bin', path: envBin, project, source: 'BLOODSHOT_BIN' };
   }
 
-  // 2. Standalone binary on PATH.
+  // 2. On-device Android runtime launcher (isolated glibc + Blood compiler).
+  const prefixBin = path.join(process.env.PREFIX || path.join(os.homedir(), 'usr'), 'bin');
+  const runtimeCli = path.join(prefixBin, 'bloodshot-cli');
+  if (isExecutable(runtimeCli)) {
+    return { kind: 'bin', path: runtimeCli, project, source: 'android-runtime' };
+  }
+
+  // 3. Standalone binary on PATH.
   const onPath = which('bloodshot');
   if (onPath) return { kind: 'bin', path: onPath, project, source: 'PATH' };
 
-  // 3. Standard standalone install locations.
+  // 4. Standard standalone install locations.
   const homeCandidates = [
     path.join(os.homedir(), '.local', 'bin', 'bloodshot'),
-    path.join(process.env.PREFIX || path.join(os.homedir(), 'usr'), 'bin', 'bloodshot'),
+    path.join(prefixBin, 'bloodshot'),
   ];
   for (const cand of homeCandidates) {
     if (isExecutable(cand)) return { kind: 'bin', path: cand, project, source: 'home' };
   }
 
-  // 4. Source checkout launcher.
+  // 5. Source checkout launcher.
   if (project) {
     const launcher = path.join(project, 'scripts', 'bloodshot');
     if (exists(launcher)) return { kind: 'launcher', path: launcher, project, source: 'checkout' };
@@ -138,9 +145,10 @@ function platformInfo() {
   let standalone = null;
   if (platform === 'darwin' && arch === 'arm64') standalone = 'macos-arm64';
   else if (platform === 'linux' && arch === 'x64') standalone = 'linux-x64';
+  else if (platform === 'android' && arch === 'arm64') standalone = 'android-arm64-ondevice';
   const note =
-    platform === 'linux' && arch === 'arm64'
-      ? 'Android/Linux arm64 has no published standalone build; use a Linux x86_64 host, macOS arm64, or build from source with the Blood linux-arm64 toolchain.'
+    (platform === 'linux' || platform === 'android') && arch === 'arm64'
+      ? 'Android/Linux arm64 has no published standalone build; use the on-device bloodshot-cli runtime launcher (isolated glibc + Blood compiler), or a Linux x86_64/macOS arm64 host.'
       : standalone
         ? 'A signed standalone Bloodshot CLI is published for this platform.'
         : 'No published standalone Bloodshot CLI for this platform; build from source or point BLOODSHOT_BIN at a binary.';

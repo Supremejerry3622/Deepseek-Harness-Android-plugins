@@ -11,7 +11,7 @@ echo "  platform : $(uname -s 2>/dev/null || echo unknown) $(uname -m 2>/dev/nul
 echo "  PREFIX   : $PREFIX"
 
 found=""
-for cand in "${BLOODSHOT_BIN:-}" "$PREFIX/bin/bloodshot" "$HOME/.local/bin/bloodshot" "$(command -v bloodshot 2>/dev/null || true)"; do
+for cand in "${BLOODSHOT_BIN:-}" "$PREFIX/bin/bloodshot-cli" "$HOME/.local/bin/bloodshot" "$(command -v bloodshot 2>/dev/null || true)"; do
     if [ -n "$cand" ] && [ -x "$cand" ]; then found="$cand"; break; fi
 done
 
@@ -25,11 +25,13 @@ echo "  CLI      : not found"
 cat <<'EOF'
 
 Install options:
-  1. macOS arm64 / Linux x86_64 (published standalone):
+  1. On-device Android ARM64 runtime:
+       install bloodshot-cli in $PREFIX/bin (isolated glibc + Blood compiler)
+  2. macOS arm64 / Linux x86_64 (published standalone):
        curl -fsSL https://anoma.ly/release/bloodshot/cli/stable/install | sh
-  2. Point at an existing binary:
+  3. Point at an existing binary:
        export BLOODSHOT_BIN=/path/to/bloodshot
-  3. Build from a source checkout (Linux arm64 is a supported Blood target):
+  4. Build from a source checkout (Linux arm64 is a supported Blood target):
        git clone https://github.com/anomalyco/bloodshot.git
        cd bloodshot && ./scripts/bloodshot setup
      then set BLOODSHOT_PROJECT=/path/to/bloodshot (the MCP server finds
