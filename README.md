@@ -75,7 +75,7 @@ Restart DSH after installing (the profile applies new bundles at startup unless 
 | 17 | **AGY Office Studio** | `1.0.0` | 1 | `agy-office-studio` | 12 Rust MCP tools, native Word/Excel/PowerPoint/PDF with APA 7 & academic templates |
 | 18 | **Bloodshot Film Studio** (original) | `1.0.0` | 1 | `bloodshot` | Official Bloodshot skill + 10 Node MCP tools for the Blood-language film studio: catalog, verify, stills, render, QA, bundled docs |
 
-> **Bloodshot Film Studio** also lives in its own repository: [Supremejerry3622/Deepseek-Harness-Bloodshot-Plugin](https://github.com/Supremejerry3622/Deepseek-Harness-Bloodshot-Plugin), installable directly as a DSH bundle.
+> **Bloodshot Film Studio** also lives in its own repository: [Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin](https://github.com/Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin), installable directly as a DSH bundle.
 
 ---
 
