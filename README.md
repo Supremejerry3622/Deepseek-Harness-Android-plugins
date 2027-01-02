@@ -75,7 +75,7 @@ Restart DSH after installing (the profile applies new bundles at startup unless 
 | 17 | **AGY Office Studio** | `1.0.0` | 1 | `agy-office-studio` | 12 Rust MCP tools, native Word/Excel/PowerPoint/PDF with APA 7 & academic templates |
 | 18 | **Bloodshot Film Studio** (original) | `1.0.0` | 1 | `bloodshot` | Official Bloodshot skill + 10 Node MCP tools for the Blood-language film studio: catalog, verify, stills, render, QA, bundled docs |
 
-> **Bloodshot Film Studio** also lives in its own repository: [Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin](https://github.com/Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin), installable directly as a DSH bundle.
+> **Bloodshot Film Studio** also lives in its own repository: [Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin](https://github.com/Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin), installable directly as a DSH bundle. It runs on-device on Android ARM64 (see the [on-device runtime guide](https://github.com/Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin/blob/main/docs/android-arm64.md)).
 
 ---
 
@@ -97,7 +97,7 @@ The MCP servers start immediately after install. Heavy runtimes stay optional, e
 | AGY Device Hub | `agy-hub-setup` |
 | AGY ADB Bridge | `agy-adb setup && agy-adb pair <6-digits>` |
 | AGY Office Studio | none (works fully offline) |
-| Bloodshot Film Studio | `bloodshot-setup` (references work offline; CLI is macOS arm64 / Linux x86_64, or build from source) |
+| Bloodshot Film Studio | `bloodshot-setup` (references work offline; on-device Android ARM64 runtime supported — see the [guide](https://github.com/Supremejerry3622/Android-Mobile-Harnesses-Bloodshot-Plugin/blob/main/docs/android-arm64.md)) |
 
 ---
 
